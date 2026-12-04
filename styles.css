@@ -779,3 +779,35 @@ body { background:radial-gradient(circle at 10% 12%,rgba(255,255,255,.96),transp
 .button-primary { background:linear-gradient(120deg,#eea3bc,#d7789e); }
 @media(max-width:380px){.page-invite{padding-right:17px;padding-left:17px}.invite-meta-row{align-items:flex-start;flex-direction:column;gap:4px}.invite-meta-row strong{text-align:left}}
 @media(prefers-reduced-motion:reduce){.play-layers .art-layer,.carriage-transition img{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* Página interna do convite: conteúdo HTML ocupa a área da camada de textos,
+   mantendo a capa e as demais camadas da arte sem alterações. */
+.page-invite .layer-text { display:none !important; }
+.page-invite .poster-layered-art { position:relative; width:100%; height:100%; }
+.page-invite .invite-info-card {
+  position:absolute; z-index:3; top:2.2%; left:4.5%; width:91%; max-width:none; margin:0;
+  padding:clamp(10px, 3vw, 15px) clamp(10px, 3.2vw, 16px) clamp(10px, 2.8vw, 14px);
+  border-radius:clamp(15px, 4vw, 21px); border-color:rgba(225,185,204,.72);
+  background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(255,248,251,.92));
+  box-shadow:0 8px 22px rgba(173,104,136,.10),inset 0 0 0 3px rgba(255,255,255,.48);
+  text-align:center; backdrop-filter:blur(2px);
+}
+.page-invite .invite-info-card .section-kicker { display:block; font-size:clamp(7px, 2vw, 9px); letter-spacing:.18em; }
+.page-invite .invite-info-card h2 { margin:4px 0 0; font-size:clamp(25px, 7vw, 33px); line-height:.98; }
+.page-invite .invite-info-card .gift-intro { max-width:340px; margin:7px auto 10px; font-size:clamp(10px, 2.75vw, 12px); line-height:1.35; }
+.page-invite .invite-meta { gap:6px; margin:0 0 9px; }
+.page-invite .invite-meta-row { min-height:34px; padding:7px 10px; border-radius:12px; gap:8px; }
+.page-invite .invite-meta-row span { font-size:clamp(9px, 2.4vw, 10px); }
+.page-invite .invite-meta-row strong { font-size:clamp(9px, 2.5vw, 10.5px); }
+.page-invite .invite-info-card .poster-actions { display:grid; position:static; width:100%; gap:7px; margin:0; }
+.page-invite .invite-info-card .poster-button { min-height:36px; padding:7px 10px; border-radius:999px; font-size:clamp(9px, 2.5vw, 10.5px); }
+.page-invite .invite-info-card .gift-thanks { margin:10px 0 0; font-size:clamp(14px, 4vw, 17px); line-height:1.12; }
+@media (max-width:380px) {
+  .page-invite .invite-info-card { top:2%; left:4%; width:92%; padding:9px 9px 10px; }
+  .page-invite .invite-info-card .gift-intro { margin:6px auto 8px; }
+  .page-invite .invite-meta { gap:5px; margin-bottom:8px; }
+  .page-invite .invite-meta-row { min-height:31px; padding:6px 8px; }
+  .page-invite .invite-info-card .poster-button { min-height:33px; }
+  .page-invite .invite-info-card .gift-thanks { margin-top:8px; }
+}
