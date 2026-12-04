@@ -63,8 +63,8 @@ function setFeedback(el, message) { if (el) el.textContent = message; }
 function setBusy(button, busy, label) {
   if (!button) return;
   button.disabled = busy; button.classList.toggle("is-busy", busy);
-  if (busy) { button.dataset.originalText = button.textContent.trim(); button.textContent = label || "Aguarde..."; }
-  else if (button.dataset.originalText) { button.textContent = button.dataset.originalText; delete button.dataset.originalText; }
+  if (busy) { button.dataset.originalHtml = button.innerHTML; button.textContent = label || "Aguarde..."; }
+  else if (button.dataset.originalHtml) { button.innerHTML = button.dataset.originalHtml; delete button.dataset.originalHtml; }
 }
 async function getSupabase() {
   if (!isConfigured) throw new Error("O projeto Supabase ainda não foi configurado.");
@@ -127,7 +127,7 @@ async function loadConfirmations() {
     });
   const { data,error } = await client.from("confirmations").select("id,names,created_at").order("created_at",{ascending:true});
   if (error) throw error;
-  confirmations = []; (data || []).forEach(mergeConfirmation);
+  (data || []).forEach(mergeConfirmation);
 }
 async function revealHome() {
   showPage(isHost ? "admin" : "home");
@@ -180,6 +180,7 @@ document.getElementById("admin-form")?.addEventListener("submit",async(event)=>{
     isHost=true; form.reset(); showPage("admin"); confirmations=[]; renderGuestList(); await loadConfirmations();
   } catch(e) {
     console.error(e); setFeedback(feedback,e.message==="Invalid login credentials"?"Usuário ou senha incorretos.":(e.message||"Não foi possível entrar."));
+    if (supabaseClient) { try { await supabaseClient.auth.signOut(); } catch {} }
     isHost=false; showPage("admin-login");
   } finally { setBusy(submit,false); }
 });

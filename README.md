@@ -22,8 +22,9 @@ Este convite usa o projeto Supabase Rebeca-Sophia, separado do projeto Hadassa.
 2. Em Authentication → Users, crie um usuário com o e-mail interno ana@rebeca-sophia.test.
 3. Marque Auto Confirm User e defina a senha fornecida à anfitriã.
 4. Depois de criar o usuário, execute o INSERT comentado no final de supabase/schema.sql para vincular o ID à anfitriã Ana.
-5. A anfitriã entra usando o nome de usuário Ana e a senha cadastrada.
-6. A Project URL e a chave publishable estão configuradas em config.js. Nunca coloque uma chave secret ou service_role no repositório.
+5. Desative os novos cadastros públicos em Authentication → Sign In / Providers. Os convidados continuam podendo confirmar presença sem conta.
+6. A anfitriã entra usando o nome de usuário Ana e a senha cadastrada.
+7. A Project URL e a chave publishable estão configuradas em config.js. Nunca coloque uma chave secret ou service_role no repositório.
 
 O e-mail interno é apenas um identificador de login do Supabase; não é usado para enviar mensagens.
 
