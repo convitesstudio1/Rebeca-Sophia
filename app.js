@@ -184,7 +184,7 @@ const preInviteAnimation = document.getElementById("pre-invite-animation");
 const preInviteStatus = document.getElementById("pre-invite-status");
 function finishPreInvite() {
   if (!preInviteArt?.classList.contains("is-animating")) return;
-  preInviteAnimation.src = "./assets/bailarina-e-palco-estatico.png";
+  preInviteAnimation.src = "./assets/bailarina%20e%20palco%20estatico1.png";
   preInviteArt.classList.add("is-finished");
   if (preInviteStatus) preInviteStatus.textContent = "♡";
   window.setTimeout(() => {
@@ -207,7 +207,7 @@ function startPreInvite() {
     if (preInviteTrigger) { preInviteTrigger.disabled = false; preInviteTrigger.removeAttribute("aria-hidden"); }
     if (preInviteStatus) preInviteStatus.textContent = "Não foi possível carregar a animação. Toque para tentar novamente.";
   }, { once: true });
-  preInviteAnimation.src = "./assets/bailarina-e-palco.gif";
+  preInviteAnimation.src = "./assets/bailarina%20e%20palco%20gif.gif";
 }
 preInviteTrigger?.addEventListener("click", startPreInvite);
 document.getElementById("admin-open")?.addEventListener("click",()=>navigate(isHost?"admin":"admin-login",{withCarriage:false}));
