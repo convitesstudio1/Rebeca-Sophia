@@ -1,5 +1,4 @@
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
-import { bootPuzzle } from "./puzzle.js";
 
 const HOST_USERNAME = "Ana";
 const HOST_AUTH_EMAIL = "ana@rebeca-sophia.test";
@@ -257,12 +256,7 @@ document.getElementById("admin-logout")?.addEventListener("click",async()=>{
   navigate("home",{withCarriage:false});
 });
 
-applyArtworkSources(); showPage("home");
+applyArtworkSources(); revealHome();
 // Aquece o cliente enquanto o convidado explora o convite, evitando carregar a biblioteca no envio.
 if (isConfigured) getSupabase().catch((error) => console.warn("Pré-carregamento do Supabase:", error));
-bootPuzzle({
-  overlay:document.getElementById("puzzle-intro"), art:document.getElementById("puzzle-art"),
-  maskCanvas:document.getElementById("puzzle-mask"), effectsCanvas:document.getElementById("puzzle-effects"),
-  transitionOverlay, startMusic:()=>{}, playTransition, revealVideo:revealHome
-});
 restoreHostSession();
