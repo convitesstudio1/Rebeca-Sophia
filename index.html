@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://ublsdhpdbjbznzvhwkeg.supabase.co" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="./assets/background.webp"><link rel="preload" as="image" href="./assets/puzzle/colorida.webp"><link rel="preload" as="image" href="./assets/puzzle/preto-e-branco.webp">
+<link rel="preload" as="image" href="./assets/background.webp"><link rel="preload" as="image" href="./assets/puzzle/colorida.webp"><link rel="preload" as="image" href="./assets/puzzle/preto-e-branco.webp"><link rel="preload" as="image" href="./assets/bailarina-e-palco-estatico.png">
 <link rel="stylesheet" href="./styles.css"></head><body>
 <div class="ambient" aria-hidden="true"><span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span><span class="sparkle sparkle-three">♡</span><span class="sparkle sparkle-four">✦</span></div>
 <div class="puzzle-intro is-active" id="puzzle-intro" aria-label="Revele a surpresa de Rebeca Sophia"><div class="puzzle-art" id="puzzle-art">
@@ -21,8 +21,23 @@
 <p class="eyebrow"><span>✦</span> UM SONHO EM PONTAS <span>✦</span></p><h1 id="home-title" class="visually-hidden">Rebeca Sophia completa 2 aninhos</h1>
 <div class="cover-art"><div class="layered-art" id="cover-art" role="img" aria-label="Convite montado com camadas independentes">
 <img class="art-layer layer-background" data-layer="background" alt="" aria-hidden="true"><img class="art-layer layer-shoes" data-layer="sapatinhos" alt="" aria-hidden="true"><img class="art-layer layer-text" data-layer="textos" alt="" aria-hidden="true"><img class="art-layer layer-dancer" data-layer="bailarina" alt="" aria-hidden="true"><img class="art-layer layer-stage" data-layer="palco" alt="" aria-hidden="true"></div></div>
-<p class="home-caption">Uma celebração delicada, cheia de encanto, música e carinho.</p><button class="button button-primary open-invite" type="button" data-go="invite">Ver convite completo <span class="button-sparkle">✧</span></button><p class="home-footnote">Toque para descobrir os detalhes da festa</p>
+<p class="home-caption">Uma celebração delicada, cheia de encanto, música e carinho.</p><button class="button button-primary open-invite" type="button" data-go="pre-invite">Abrir surpresa <span class="button-sparkle">✧</span></button><p class="home-footnote">A magia está prestes a começar</p>
 </div></section>
+
+<section class="page page-pre-invite" id="page-pre-invite" data-page="pre-invite" aria-label="Uma surpresa para Rebeca Sophia" hidden>
+  <div class="pre-invite-art" id="pre-invite-art">
+    <img class="pre-invite-background" src="./assets/background.webp" alt="" aria-hidden="true" draggable="false">
+    <img class="pre-invite-animation" id="pre-invite-animation" alt="" aria-hidden="true" draggable="false">
+    <div class="pre-invite-sparkles" aria-hidden="true">
+      <span>✦</span><span>✧</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span><span>✧</span><span>♡</span>
+      <span>✦</span><span>✧</span><span>♡</span><span>✦</span><span>✧</span><span>✦</span><span>♡</span><span>✧</span>
+    </div>
+    <button class="pre-invite-trigger" id="pre-invite-trigger" type="button" aria-label="Toque para iniciar a surpresa">
+      <span>Toque para a magia começar <b>✧</b></span>
+    </button>
+    <p class="pre-invite-status" id="pre-invite-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
 
 <section class="page page-invite" id="page-invite" data-page="invite" aria-label="Convite de aniversário de Rebeca Sophia" hidden>
 <button class="back-button" type="button" data-go="home"><span>←</span> Voltar à capa</button>
@@ -35,7 +50,7 @@
 <div class="poster-actions"><button class="poster-button poster-primary" type="button" data-go="rsvp">♡ Confirmar presença <span>→</span></button><button class="poster-button poster-soft" type="button" data-go="gifts">♧ Sugestão de presentes <span>→</span></button></div>
 <p class="gift-thanks">Estamos preparando tudo com muito carinho. Esperamos você! ♡</p>
 </div>
-<img class="art-layer layer-dancer" data-layer="bailarina" alt="" aria-hidden="true"><img class="art-layer layer-stage" data-layer="palco" alt="" aria-hidden="true"></div></div></section>
+<img class="art-layer layer-combined-ballet" src="./assets/bailarina-e-palco-estatico.png" alt="" aria-hidden="true" decoding="async"></div></div></section>
 
 <section class="page" id="page-rsvp" data-page="rsvp" aria-labelledby="rsvp-title" hidden>
 <button class="back-button" type="button" data-go="invite"><span>←</span> Voltar ao convite</button><div class="subpage-art"><img src="./assets/bailarina-maior.webp" alt="Bailarina em vestido rosa"></div>
