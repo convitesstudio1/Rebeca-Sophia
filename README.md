@@ -79,14 +79,13 @@ Use somente a chave pública `publishable`/`anon` no navegador. **Nunca** coloqu
 
 ## Publicação no GitHub Pages
 
-O repositório inclui `.github/workflows/pages.yml` para publicação pelo GitHub Actions.
+O repositório inclui `.github/workflows/pages.yml` para publicação pelo GitHub Actions. A primeira execução do workflow concluiu as etapas de build e deploy com sucesso.
 
-1. No GitHub, abra **Settings → Pages** do repositório `Rebeca-Sophia`.
-2. Em **Build and deployment → Source**, selecione **GitHub Actions**.
-3. Faça push na branch `main`; o workflow publica o conteúdo automaticamente.
-4. O endereço esperado é `https://convitesstudio1.github.io/Rebeca-Sophia/`.
+- **Endereço publicado:** https://convitesstudio1.github.io/Rebeca-Sophia/
+- **Branch de publicação:** `main`
+- **Workflow:** `.github/workflows/pages.yml`
 
-O repositório de destino estava vazio e ainda não tinha GitHub Pages habilitado quando foi preparado. A seleção da fonte GitHub Actions precisa ser confirmada nas configurações do repositório.
+Para futuras publicações, basta enviar novos commits à branch `main`. Se o GitHub Pages deixar de publicar automaticamente, confira em **Settings → Pages → Build and deployment** se a fonte continua definida como **GitHub Actions**.
 
 ## Atualizar o local quando for confirmado
 
