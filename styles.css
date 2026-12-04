@@ -408,7 +408,7 @@ img { display: block; max-width: 100%; }
 .carriage-trail span:nth-child(5){ left: 73%; top: 60%; font-size: 16px; }
 .carriage-trail span:nth-child(6){ left: 90%; top: 16%; font-size: 14px; }
 .magic-transition-overlay.is-active { opacity: 1; visibility: visible; }
-.magic-transition-overlay.is-active .magic-transition-overlay__wash { animation: magic-wash 1.65s ease both; }
+.magic-transition-overlay.is-active .magic-transition-overlay__wash { animation: magic-wash 1.25s ease both; }
 .magic-transition-overlay.is-active .magic-transition-overlay__sparkles span { animation: sparkle-burst 1.55s ease both; }
 .magic-transition-overlay.is-active .magic-transition-overlay__sparkles span:nth-child(2) { animation-delay: .05s; }
 .magic-transition-overlay.is-active .magic-transition-overlay__sparkles span:nth-child(3) { animation-delay: .12s; }
@@ -416,7 +416,7 @@ img { display: block; max-width: 100%; }
 .magic-transition-overlay.is-active .magic-transition-overlay__sparkles span:nth-child(5) { animation-delay: .08s; }
 .magic-transition-overlay.is-active .magic-transition-overlay__sparkles span:nth-child(6) { animation-delay: .15s; }
 .magic-transition-overlay.is-active .magic-transition-overlay__sparkles span:nth-child(7) { animation-delay: .23s; }
-.magic-transition-overlay.with-carriage .carriage-transition { opacity: 1; animation: carriage-sweep 3.05s cubic-bezier(.3,.55,.35,1) both; }
+.magic-transition-overlay.with-carriage .carriage-transition { opacity: 1; animation: carriage-sweep 2.35s cubic-bezier(.3,.55,.35,1) both; }
 .magic-transition-overlay.with-carriage .carriage-trail span { animation: sparkle-tail 1.7s ease-in-out infinite; }
 .magic-transition-overlay.with-carriage .carriage-trail span:nth-child(2){ animation-delay: .08s; }
 .magic-transition-overlay.with-carriage .carriage-trail span:nth-child(3){ animation-delay: .16s; }
@@ -616,11 +616,11 @@ img { display: block; max-width: 100%; }
 .magic-transition-overlay__sparkles span:nth-child(12) { left:53%; top:12%; --spark-size:19px; --spark-delay:80ms; }
 .magic-transition-overlay__sparkles span:nth-child(13) { left:18%; top:51%; --spark-size:22px; --spark-delay:155ms; }
 .magic-transition-overlay__sparkles span:nth-child(14) { left:82%; top:14%; --spark-size:17px; --spark-delay:235ms; }
-.magic-transition-overlay.is-active { opacity: 1; visibility: visible; animation: magic-curtain 1.65s ease both; }
-.magic-transition-overlay.is-active::before { animation: magic-flash 1.65s cubic-bezier(.15,.7,.2,1) both; }
-.magic-transition-overlay.is-active .magic-transition-overlay__wash { animation: magic-wash 1.65s ease both; }
-.magic-transition-overlay.is-active .magic-transition-overlay__sparkles span { animation: magic-spark-burst 1.55s cubic-bezier(.15,.75,.2,1) var(--spark-delay,0ms) both; }
-.magic-transition-overlay.with-carriage .carriage-transition { opacity: 1; animation: carriage-sweep 3.05s cubic-bezier(.3,.55,.35,1) both; }
+.magic-transition-overlay.is-active { opacity: 1; visibility: visible; animation: magic-curtain 1.25s ease both; }
+.magic-transition-overlay.is-active::before { animation: magic-flash 1.25s cubic-bezier(.15,.7,.2,1) both; }
+.magic-transition-overlay.is-active .magic-transition-overlay__wash { animation: magic-wash 1.25s ease both; }
+.magic-transition-overlay.is-active .magic-transition-overlay__sparkles span { animation: magic-spark-burst 1.2s cubic-bezier(.15,.75,.2,1) var(--spark-delay,0ms) both; }
+.magic-transition-overlay.with-carriage .carriage-transition { opacity: 1; animation: carriage-sweep 2.35s cubic-bezier(.3,.55,.35,1) both; }
 .magic-transition-overlay.with-carriage .carriage-transition img { filter: drop-shadow(0 12px 20px rgba(170,107,123,.3)) drop-shadow(0 0 14px rgba(255,230,180,.65)); }
 .magic-transition-overlay.with-carriage .carriage-trail span { animation: sparkle-tail 1.7s ease-in-out infinite; }
 .magic-transition-overlay.with-carriage .carriage-trail span:nth-child(2) { animation-delay: .16s; }
@@ -716,7 +716,7 @@ img { display: block; max-width: 100%; }
   100% { opacity: 0; transform: scale(1.28); }
 }
 
-.magic-transition-overlay.with-carriage.is-active { animation-duration: 3.3s; }
+.magic-transition-overlay.with-carriage.is-active { animation-duration: 2.55s; }
 
 /* Dica discreta após três segundos sem interação. */
 .puzzle-hint { position:absolute; z-index:5; bottom:3%; left:50%; transform:translate(-50%,6px); opacity:0; pointer-events:none; white-space:nowrap; padding:9px 20px; border:1px solid #d9b77e; border-radius:999px; background:#fffaf5ed; color:#a36879; font:600 14px Nunito,Arial,sans-serif; box-shadow:0 4px 18px #c58c9d35; transition:opacity .35s,transform .35s; }

@@ -7,7 +7,7 @@ const pages = [...document.querySelectorAll("[data-page]")];
 const pageNames = new Set(pages.map((page) => page.dataset.page));
 const isConfigured = Boolean(SUPABASE_URL.trim() && SUPABASE_PUBLISHABLE_KEY.trim());
 const transitionOverlay = document.getElementById("magic-transition");
-let supabaseClient = null, realtimeChannel = null, confirmations = [], isHost = false, transitionBusy = false;
+let supabaseClient = null, supabaseClientPromise = null, realtimeChannel = null, confirmations = [], isHost = false, transitionBusy = false;
 
 const artworkMap = {
   background: "./assets/background.webp",
@@ -49,11 +49,11 @@ function playTransition(callback, { withCarriage = false } = {}) {
   transitionOverlay.classList.remove("is-active", "with-carriage"); void transitionOverlay.offsetWidth;
   if (withCarriage) transitionOverlay.classList.add("with-carriage");
   transitionOverlay.classList.add("is-active");
-  window.setTimeout(callback, withCarriage ? 620 : 520);
+  window.setTimeout(callback, withCarriage ? 480 : 320);
   window.setTimeout(() => {
     transitionOverlay.classList.remove("is-active", "with-carriage");
     currentPage?.classList.remove("is-leaving"); transitionBusy = false;
-  }, withCarriage ? 3350 : 1750);
+  }, withCarriage ? 2600 : 1320);
 }
 function navigate(name, options = {}) {
   if (!pageNames.has(name) || (transitionBusy && !options.force)) return;
@@ -69,11 +69,17 @@ function setBusy(button, busy, label) {
 async function getSupabase() {
   if (!isConfigured) throw new Error("O projeto Supabase ainda não foi configurado.");
   if (supabaseClient) return supabaseClient;
-  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-  supabaseClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-  });
-  return supabaseClient;
+  if (!supabaseClientPromise) {
+    supabaseClientPromise = import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")
+      .then(({ createClient }) => {
+        supabaseClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
+        return supabaseClient;
+      })
+      .catch((error) => { supabaseClientPromise = null; throw error; });
+  }
+  return supabaseClientPromise;
 }
 function formatDate(value) {
   try { return new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(value)); }
@@ -114,9 +120,12 @@ async function checkHostAccess(client) {
   const { data,error } = await client.from("host_access").select("display_name").maybeSingle();
   if (error) throw error; return data;
 }
-async function loadConfirmations() {
-  const client = await getSupabase(), host = await checkHostAccess(client);
-  if (!host) throw new Error("Esta conta não está autorizada a visualizar as confirmações.");
+async function loadConfirmations({ verifyHost = false } = {}) {
+  const client = await getSupabase();
+  if (verifyHost) {
+    const host = await checkHostAccess(client);
+    if (!host) throw new Error("Esta conta não está autorizada a visualizar as confirmações.");
+  }
   setLiveStatus("Conectando...");
   if (realtimeChannel) await client.removeChannel(realtimeChannel);
   realtimeChannel = client.channel("rebeca-sophia-confirmations-live")
@@ -194,6 +203,8 @@ document.getElementById("admin-logout")?.addEventListener("click",async()=>{
 });
 
 applyArtworkSources(); showPage("home");
+// Aquece o cliente enquanto o convidado explora o convite, evitando carregar a biblioteca no envio.
+if (isConfigured) getSupabase().catch((error) => console.warn("Pré-carregamento do Supabase:", error));
 bootPuzzle({
   overlay:document.getElementById("puzzle-intro"), art:document.getElementById("puzzle-art"),
   maskCanvas:document.getElementById("puzzle-mask"), effectsCanvas:document.getElementById("puzzle-effects"),
