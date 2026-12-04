@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff5f8">
+  <meta name="description" content="Convite especial para os 2 aninhos de Rebeca Sophia.">
+  <meta name="color-scheme" content="light">
+  <title>Rebeca Sophia — 2 aninhos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/convite.webp" type="image/webp">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-star star-one">✧</span>
+    <span class="ambient-star star-two">✦</span>
+    <span class="ambient-star star-three">♡</span>
+    <span class="ambient-star star-four">✧</span>
+    <span class="ambient-star star-five">✦</span>
+  </div>
+
+  <section class="puzzle-intro" id="puzzle-intro" aria-label="Revele o convite">
+    <div class="puzzle-art" id="puzzle-art">
+      <img class="puzzle-color" id="puzzle-color" src="./assets/convite.webp" alt="Convite de aniversário de Rebeca Sophia">
+      <canvas class="puzzle-mask" id="puzzle-mask" aria-label="Toque e deslize para revelar o convite"></canvas>
+      <canvas class="puzzle-effects" id="puzzle-effects" aria-hidden="true"></canvas>
+      <div class="puzzle-hint" id="puzzle-hint" aria-live="polite">Toque na imagem e deslize para revelar</div>
+    </div>
+    <p class="puzzle-instruction">Uma pequena surpresa espera por você</p>
+    <button class="puzzle-skip" id="puzzle-skip" type="button">Pular abertura <span>→</span></button>
+  </section>
+
+  <div class="magic-transition-overlay" id="magic-transition" aria-hidden="true">
+    <div class="magic-curtain"></div>
+    <div class="magic-stars">
+      <span>✧</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span><span>♡</span>
+      <span>✧</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span><span>♡</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar" aria-label="Acesso do anfitrião">
+      <span class="topbar-wordmark">Rebeca Sophia <span>♡</span></span>
+      <button class="admin-access" id="admin-open" type="button" aria-label="Área do anfitrião" title="Área do anfitrião">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"/><path d="M4.5 20.2c.5-3.7 3.4-5.8 7.5-5.8s7 2.1 7.5 5.8"/></svg>
+      </button>
+    </header>
+
+    <main id="main-content">
+      <section class="page page-home is-active" id="page-home" data-page="home" aria-labelledby="home-title">
+        <div class="home-layout">
+          <p class="eyebrow"><span>✧</span> UM CONVITE ESPECIAL <span>✧</span></p>
+          <figure class="cover-frame">
+            <img class="cover-image" src="./assets/convite.webp" alt="Convite de Rebeca Sophia: 2 aninhos, 1 de janeiro de 2027, às 16h30" fetchpriority="high">
+          </figure>
+          <h1 id="home-title" class="home-title">Uma tarde de encanto e delicadeza</h1>
+          <p class="home-caption">Venha celebrar conosco esse momento tão especial.</p>
+          <button class="button button-primary open-invite" type="button" data-go="invite">
+            Ver detalhes da festa <span class="button-sparkle">✧</span>
+          </button>
+          <p class="home-footnote">Toque para descobrir os detalhes</p>
+        </div>
+      </section>
+
+      <section class="page page-invite" id="page-invite" data-page="invite" aria-labelledby="invite-title" hidden>
+        <button class="back-button" type="button" data-go="home"><span>←</span> Voltar ao início</button>
+        <div class="section-heading">
+          <span class="section-kicker">UMA CELEBRAÇÃO MUITO ESPECIAL</span>
+          <h2 id="invite-title">Você é nosso convidado!</h2>
+          <span class="heading-flourish">✧ ─ ♡ ─ ✧</span>
+        </div>
+
+        <div class="event-card">
+          <div class="event-detail">
+            <span class="event-icon" aria-hidden="true">♡</span>
+            <div><small>DATA</small><strong id="event-date">01 de janeiro de 2027</strong></div>
+          </div>
+          <div class="event-detail">
+            <span class="event-icon" aria-hidden="true">◷</span>
+            <div><small>HORÁRIO</small><strong id="event-time">Às 16h30</strong></div>
+          </div>
+          <div class="event-location">
+            <span class="event-icon" aria-hidden="true">⌖</span>
+            <div>
+              <small>LOCAL</small>
+              <strong id="event-location">Local a confirmar</strong>
+              <p id="location-note">Assim que o endereço for definido, atualizaremos esta informação.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button class="button button-primary button-wide" type="button" data-go="rsvp">♡ Confirmar presença <span class="button-arrow">→</span></button>
+          <button class="button button-soft button-wide" type="button" data-go="gifts">♧ Sugestões de presentes <span class="button-arrow">→</span></button>
+          <a class="button button-outline button-wide location-link" id="location-link" href="#" target="_blank" rel="noopener noreferrer" hidden>⌖ Ver localização <span class="button-arrow">↗</span></a>
+          <p class="location-pending" id="location-pending">⌖ Localização disponível em breve</p>
+        </div>
+        <p class="invite-message">Sua presença vai tornar esse dia ainda mais bonito. Esperamos por você!</p>
+        <div class="page-footer">Com carinho, <strong>Rebeca Sophia</strong> <span>♡</span></div>
+      </section>
+
+      <section class="page" id="page-rsvp" data-page="rsvp" aria-labelledby="rsvp-title" hidden>
+        <button class="back-button" type="button" data-go="invite"><span>←</span> Voltar ao convite</button>
+        <div class="decorative-ballet" aria-hidden="true"><span>✧</span><span>♡</span><span>✦</span></div>
+        <div class="form-card">
+          <span class="section-kicker">VAI SER UMA ALEGRIA!</span>
+          <h2 id="rsvp-title">Confirme sua presença</h2>
+          <p class="form-intro">Estamos preparando tudo com muito carinho. Conte para nós quem estará presente.</p>
+          <form id="rsvp-form" novalidate>
+            <label class="field-label" for="guest-names">Nome(s):</label>
+            <input class="text-field" id="guest-names" name="names" type="text" maxlength="200" autocomplete="name" placeholder="Digite seu nome ou os nomes" required>
+            <div class="fixed-confirmation"><span class="fixed-check">✓</span><span>Confirmo minha presença</span><span class="fixed-lock" aria-label="Texto fixo">✧</span></div>
+            <label class="honeypot-label" aria-hidden="true">Não preencher<input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <p class="form-note">Sua confirmação será registrada para a organização da festa.</p>
+            <button class="button button-primary button-wide send-button" type="submit" id="rsvp-submit">Enviar confirmação <span class="button-sparkle">✧</span></button>
+            <p class="form-feedback" id="rsvp-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="tiny-flourish">✧ ─ ♡ ─ ✧</div>
+      </section>
+
+      <section class="page" id="page-thanks" data-page="thanks" aria-labelledby="thanks-title" hidden>
+        <div class="thanks-layout">
+          <div class="thanks-ballet" aria-hidden="true">♡</div>
+          <span class="section-kicker">CONFIRMAÇÃO RECEBIDA</span>
+          <h2 id="thanks-title">Que alegria!</h2>
+          <p class="thanks-copy">Sua presença foi confirmada e registrada com carinho. Mal podemos esperar para celebrar com você!</p>
+          <div class="thanks-seal">✧</div>
+          <button class="button button-primary button-wide" type="button" data-go="invite">Voltar ao convite <span class="button-arrow">→</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-gifts" data-page="gifts" aria-labelledby="gifts-title" hidden>
+        <button class="back-button" type="button" data-go="invite"><span>←</span> Voltar ao convite</button>
+        <div class="gift-heading-art" aria-hidden="true">♧</div>
+        <div class="gift-card">
+          <span class="section-kicker">UM CARINHO PARA A ANIVERSARIANTE</span>
+          <h2 id="gifts-title">Sugestões de presentes</h2>
+          <p class="gift-intro">Se desejar presentear a Rebeca, estas são as referências de tamanho:</p>
+          <ul class="gift-list">
+            <li><span class="gift-icon">♡</span><span><strong>Roupa</strong><small>Tamanho 2 a 3 anos</small></span><span class="gift-number">2–3</span></li>
+            <li><span class="gift-icon">✧</span><span><strong>Calçado</strong><small>Número 23</small></span><span class="gift-number">23</span></li>
+          </ul>
+          <p class="gift-thanks">O mais importante é ter você com a gente!</p>
+          <button class="button button-primary button-wide" type="button" data-go="invite">Voltar ao convite <span class="button-arrow">→</span></button>
+        </div>
+        <div class="tiny-flourish">✧ ─ ♡ ─ ✧</div>
+      </section>
+
+      <section class="page" id="page-admin-login" data-page="admin-login" aria-labelledby="admin-login-title" hidden>
+        <button class="back-button" type="button" data-go="home"><span>←</span> Voltar ao convite</button>
+        <div class="admin-login-card">
+          <div class="admin-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"/><path d="M4.5 20.2c.5-3.7 3.4-5.8 7.5-5.8s7 2.1 7.5 5.8"/></svg></div>
+          <span class="section-kicker">ÁREA DO ANFITRIÃO</span>
+          <h2 id="admin-login-title">Acesso reservado</h2>
+          <p class="form-intro">Entre com a conta de anfitrião cadastrada no Supabase deste convite.</p>
+          <form id="admin-form" novalidate>
+            <label class="field-label" for="admin-email">E-mail</label>
+            <input class="text-field" id="admin-email" name="email" type="email" autocomplete="username" placeholder="Seu e-mail" required>
+            <label class="field-label second-label" for="admin-password">Senha</label>
+            <input class="text-field" id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+            <button class="button button-primary button-wide admin-submit" type="submit" id="admin-submit">Entrar <span class="button-arrow">→</span></button>
+            <p class="form-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <p class="privacy-note"><span>♧</span> Acesso protegido pela autenticação do Supabase.</p>
+        </div>
+      </section>
+
+      <section class="page page-admin" id="page-admin" data-page="admin" aria-labelledby="admin-title" hidden>
+        <div class="admin-panel-heading">
+          <div><span class="section-kicker">PAINEL DO ANFITRIÃO</span><h2 id="admin-title">Presenças confirmadas</h2></div>
+          <button class="logout-button" id="admin-logout" type="button">Sair ↗</button>
+        </div>
+        <div class="admin-stats">
+          <div class="stat-card"><span class="stat-number" id="confirmation-count">0</span><span class="stat-label">confirmações</span></div>
+          <div class="live-indicator"><span class="live-dot"></span><span id="live-status">Conectando...</span></div>
+        </div>
+        <p class="admin-explainer">Cada envio aparece aqui automaticamente. Os registros são permanentes e não podem ser editados ou apagados por este painel.</p>
+        <div class="guest-list" id="guest-list" aria-live="polite"><div class="empty-state"><span>♡</span><p>Carregando confirmações...</p></div></div>
+        <button class="button button-soft button-wide admin-back" type="button" data-go="invite">Voltar ao convite</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">FEITO COM <span>♡</span> PARA UM DIA ESPECIAL</footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
