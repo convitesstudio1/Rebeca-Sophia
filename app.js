@@ -8,6 +8,7 @@ const pageNames = new Set(pages.map((page) => page.dataset.page));
 const isConfigured = Boolean(SUPABASE_URL.trim() && SUPABASE_PUBLISHABLE_KEY.trim());
 const transitionOverlay = document.getElementById("magic-transition");
 let supabaseClient = null, supabaseClientPromise = null, realtimeChannel = null, confirmations = [], isHost = false, transitionBusy = false;
+let homeAdvanceTimer = 0, preInviteFinishTimer = 0, preInviteStarted = false;
 
 const artworkMap = {
   background: "./assets/background.webp",
@@ -30,8 +31,21 @@ function replayLayers(page) {
   page.classList.add("play-layers", "is-entering");
   window.setTimeout(() => page.classList.remove("is-entering"), 1050);
 }
+function resetPreInvite() {
+  const art = document.getElementById("pre-invite-art");
+  const animation = document.getElementById("pre-invite-animation");
+  const trigger = document.getElementById("pre-invite-trigger");
+  const status = document.getElementById("pre-invite-status");
+  clearTimeout(preInviteFinishTimer);
+  preInviteStarted = false;
+  if (animation) animation.removeAttribute("src");
+  art?.classList.remove("is-animating", "is-finished");
+  if (trigger) { trigger.disabled = false; trigger.removeAttribute("aria-hidden"); }
+  if (status) status.textContent = "";
+}
 function showPage(name) {
   if (!pageNames.has(name)) return;
+  if (name === "pre-invite") resetPreInvite();
   if (name === "admin" && !isHost) name = "admin-login";
   pages.forEach((page) => {
     const active = page.dataset.page === name;
@@ -56,6 +70,7 @@ function playTransition(callback, { withCarriage = false } = {}) {
   }, withCarriage ? 2600 : 1320);
 }
 function navigate(name, options = {}) {
+  if (name !== "home") clearTimeout(homeAdvanceTimer);
   if (!pageNames.has(name) || (transitionBusy && !options.force)) return;
   playTransition(() => showPage(name), { withCarriage: options.withCarriage ?? ["rsvp", "gifts"].includes(name) });
 }
@@ -140,6 +155,13 @@ async function loadConfirmations({ verifyHost = false } = {}) {
 }
 async function revealHome() {
   showPage(isHost ? "admin" : "home");
+  if (!isHost) {
+    clearTimeout(homeAdvanceTimer);
+    homeAdvanceTimer = window.setTimeout(() => {
+      const home = pages.find((page) => page.dataset.page === "home");
+      if (home?.classList.contains("is-active")) navigate("pre-invite", { withCarriage: false });
+    }, 1450);
+  }
   if (isHost) { try { confirmations=[]; renderGuestList(); await loadConfirmations(); } catch(e) { console.error(e); setLiveStatus("Falha ao conectar"); } }
 }
 async function restoreHostSession() {
@@ -155,6 +177,39 @@ async function restoreHostSession() {
 document.addEventListener("click",(event)=>{
   const button = event.target.closest("[data-go]"); if (button) navigate(button.dataset.go);
 });
+
+const preInviteTrigger = document.getElementById("pre-invite-trigger");
+const preInviteArt = document.getElementById("pre-invite-art");
+const preInviteAnimation = document.getElementById("pre-invite-animation");
+const preInviteStatus = document.getElementById("pre-invite-status");
+function finishPreInvite() {
+  if (!preInviteArt?.classList.contains("is-animating")) return;
+  preInviteAnimation.src = "./assets/bailarina%20e%20palco%20estatico1.png";
+  preInviteArt.classList.add("is-finished");
+  if (preInviteStatus) preInviteStatus.textContent = "♡";
+  window.setTimeout(() => {
+    if (preInviteArt.classList.contains("is-finished")) navigate("invite", { withCarriage: false });
+  }, 620);
+}
+function startPreInvite() {
+  if (preInviteStarted || !preInviteAnimation || !preInviteArt) return;
+  preInviteStarted = true;
+  preInviteArt.classList.add("is-animating");
+  if (preInviteTrigger) { preInviteTrigger.disabled = true; preInviteTrigger.setAttribute("aria-hidden", "true"); }
+  if (preInviteStatus) preInviteStatus.textContent = "A surpresa está começando...";
+  preInviteAnimation.addEventListener("load", () => {
+    if (!preInviteArt.classList.contains("is-animating")) return;
+    preInviteFinishTimer = window.setTimeout(finishPreInvite, 4090);
+  }, { once: true });
+  preInviteAnimation.addEventListener("error", () => {
+    preInviteStarted = false;
+    preInviteArt.classList.remove("is-animating");
+    if (preInviteTrigger) { preInviteTrigger.disabled = false; preInviteTrigger.removeAttribute("aria-hidden"); }
+    if (preInviteStatus) preInviteStatus.textContent = "Não foi possível carregar a animação. Toque para tentar novamente.";
+  }, { once: true });
+  preInviteAnimation.src = "./assets/bailarina%20e%20palco%20gif.gif";
+}
+preInviteTrigger?.addEventListener("click", startPreInvite);
 document.getElementById("admin-open")?.addEventListener("click",()=>navigate(isHost?"admin":"admin-login",{withCarriage:false}));
 
 document.getElementById("rsvp-form")?.addEventListener("submit",async(event)=>{
