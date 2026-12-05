@@ -9,6 +9,51 @@ const transitionOverlay = document.getElementById("magic-transition");
 let supabaseClient = null, supabaseClientPromise = null, realtimeChannel = null, confirmations = [], isHost = false, transitionBusy = false;
 let preInviteFinishTimer = 0, preInviteStarted = false;
 const PRE_INVITE_GIF = "./assets/bailarina%20e%20palco%20gif.gif";
+const PRE_INVITE_PREVIEW = "./assets/pre-invite-preview.png";
+let preInviteAnimationObjectUrl = null;
+let preInviteGifBytesPromise = null;
+
+function loadPreInviteGifBytes() {
+  if (!preInviteGifBytesPromise) {
+    preInviteGifBytesPromise = fetch(PRE_INVITE_GIF, { cache: "force-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Não foi possível carregar a animação do pré-convite.");
+        return response.arrayBuffer();
+      })
+      .catch((error) => {
+        preInviteGifBytesPromise = null;
+        throw error;
+      });
+  }
+  return preInviteGifBytesPromise;
+}
+
+function makeSinglePlayGif(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  const marker = [78, 69, 84, 83, 67, 65, 80, 69, 50, 46, 48]; // NETSCAPE2.0
+  let markerIndex = -1;
+  for (let i = 3; i <= bytes.length - marker.length; i += 1) {
+    if (marker.every((value, offset) => bytes[i + offset] === value)) {
+      markerIndex = i;
+      break;
+    }
+  }
+  if (markerIndex < 3 || bytes[markerIndex - 3] !== 0x21 || bytes[markerIndex - 2] !== 0xff || bytes[markerIndex - 1] !== 0x0b) {
+    throw new Error("Não foi possível preparar a animação para tocar uma única vez.");
+  }
+  const start = markerIndex - 3;
+  let end = markerIndex + marker.length;
+  while (end < bytes.length) {
+    const blockSize = bytes[end++];
+    if (blockSize === 0) break;
+    end += blockSize;
+  }
+  if (end > bytes.length || end <= start) throw new Error("A extensão de repetição do GIF está inválida.");
+  const singlePlay = new Uint8Array(bytes.length - (end - start));
+  singlePlay.set(bytes.subarray(0, start), 0);
+  singlePlay.set(bytes.subarray(end), start);
+  return singlePlay;
+}
 const PRE_INVITE_STATIC = "./assets/bailarina%20e%20palco%20estatico1.png";
 
 const artworkMap = {
@@ -58,7 +103,7 @@ function preparePreInvitePreview() {
     preview.classList.remove("is-visible");
     console.warn("Não foi possível preparar o primeiro quadro do pré-convite.");
   };
-  firstFrame.src = PRE_INVITE_GIF;
+  firstFrame.src = PRE_INVITE_PREVIEW;
 }
 function resetPreInvite() {
   const art = document.getElementById("pre-invite-art");
@@ -68,7 +113,15 @@ function resetPreInvite() {
   const status = document.getElementById("pre-invite-status");
   clearTimeout(preInviteFinishTimer);
   preInviteStarted = false;
-  if (animation) animation.removeAttribute("src");
+  if (animation) {
+    animation.onload = null;
+    animation.onerror = null;
+    animation.removeAttribute("src");
+  }
+  if (preInviteAnimationObjectUrl) {
+    URL.revokeObjectURL(preInviteAnimationObjectUrl);
+    preInviteAnimationObjectUrl = null;
+  }
   if (preview) { preview.width = 0; preview.height = 0; preview.classList.remove("is-visible"); }
   art?.classList.remove("is-animating", "is-finished");
   if (trigger) { trigger.disabled = false; trigger.removeAttribute("aria-hidden"); }
@@ -249,7 +302,13 @@ function startPreInviteMusic() {
 }
 function finishPreInvite() {
   if (!preInviteArt?.classList.contains("is-animating")) return;
+  preInviteAnimation.onload = null;
+  preInviteAnimation.onerror = null;
   preInviteAnimation.src = PRE_INVITE_STATIC;
+  if (preInviteAnimationObjectUrl) {
+    URL.revokeObjectURL(preInviteAnimationObjectUrl);
+    preInviteAnimationObjectUrl = null;
+  }
   preInvitePreview?.classList.remove("is-visible");
   preInviteArt.classList.add("is-finished");
   if (preInviteStatus) preInviteStatus.textContent = "♡";
@@ -258,34 +317,51 @@ function finishPreInvite() {
     if (preInviteArt.classList.contains("is-finished")) showPage("home", { animatePage: false });
   }, 620);
 }
-function startPreInvite() {
+async function startPreInvite() {
   if (preInviteStarted || !preInviteAnimation || !preInviteArt) return;
   preInviteStarted = true;
-  // Segunda tentativa no click, caso o navegador não tenha aceitado pointer/touch.
   startPreInviteMusic();
   preInviteArt.classList.add("is-animating");
   preInvitePreview?.classList.remove("is-visible");
   if (preInviteTrigger) { preInviteTrigger.disabled = true; preInviteTrigger.setAttribute("aria-hidden", "true"); }
   if (preInviteStatus) preInviteStatus.textContent = "A surpresa está começando...";
-  preInviteAnimation.addEventListener("load", () => {
+  try {
+    const originalGif = await loadPreInviteGifBytes();
     if (!preInviteArt.classList.contains("is-animating")) return;
-    // O GIF tem 123 quadros e duração aproximada de 4.090 ms. Troca pela
-    // pose final antes do reinício automático, com margem para atrasos do navegador.
-    preInviteFinishTimer = window.setTimeout(finishPreInvite, 3900);
-  }, { once: true });
-  preInviteAnimation.addEventListener("error", () => {
+    const singlePlayGif = makeSinglePlayGif(originalGif);
+    preInviteAnimation.onload = () => {
+      preInviteAnimation.onload = null;
+      if (!preInviteArt.classList.contains("is-animating")) return;
+      // O GIF tem 123 quadros e 4.090 ms, sem extensão de repetição.
+      preInviteFinishTimer = window.setTimeout(finishPreInvite, 4200);
+    };
+    preInviteAnimation.onerror = () => {
+      preInviteAnimation.onerror = null;
+      if (preInviteAnimationObjectUrl) URL.revokeObjectURL(preInviteAnimationObjectUrl);
+      preInviteAnimationObjectUrl = null;
+      preInviteStarted = false;
+      preInviteArt.classList.remove("is-animating");
+      preInvitePreview?.classList.add("is-visible");
+      if (preInviteTrigger) { preInviteTrigger.disabled = false; preInviteTrigger.removeAttribute("aria-hidden"); }
+      if (preInviteStatus) preInviteStatus.textContent = "Não foi possível carregar a animação. Aperte para tentar novamente.";
+    };
+    preInviteAnimationObjectUrl = URL.createObjectURL(new Blob([singlePlayGif], { type: "image/gif" }));
+    preInviteAnimation.src = preInviteAnimationObjectUrl;
+  } catch (error) {
+    console.warn("Não foi possível preparar a animação do pré-convite:", error);
     preInviteStarted = false;
     preInviteArt.classList.remove("is-animating");
     preInvitePreview?.classList.add("is-visible");
     if (preInviteTrigger) { preInviteTrigger.disabled = false; preInviteTrigger.removeAttribute("aria-hidden"); }
     if (preInviteStatus) preInviteStatus.textContent = "Não foi possível carregar a animação. Aperte para tentar novamente.";
-  }, { once: true });
-  preInviteAnimation.src = PRE_INVITE_GIF;
+  }
 }
 // Em celulares, tenta iniciar o áudio no começo do gesto (pointer/touch),
  // e mantém o click como fallback para Safari e navegadores sem Pointer Events.
 preInviteTrigger?.addEventListener("pointerdown", startPreInviteMusic, { passive: true });
 preInviteTrigger?.addEventListener("touchstart", startPreInviteMusic, { passive: true });
+// Pré-carrega os bytes sem instanciar um GIF animado em segundo plano.
+loadPreInviteGifBytes().catch(() => {});
 preInviteTrigger?.addEventListener("click", startPreInvite);
 document.getElementById("admin-open")?.addEventListener("click",()=>navigate(isHost?"admin":"admin-login"));
 

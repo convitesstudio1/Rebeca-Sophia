@@ -1031,3 +1031,52 @@ body { min-height:0; }
 @media (max-width:380px) {
   .page-invite .invite-meta-row--location strong { max-width:100%; }
 }
+
+
+/* Ajustes mobile das páginas de confirmação e sugestões. */
+@media (max-width: 600px) {
+  #page-rsvp,
+  #page-gifts {
+    padding: 64px 18px 24px;
+  }
+
+  #page-rsvp > .back-button,
+  #page-gifts > .back-button {
+    order: 4;
+    align-self: center;
+    margin: 18px auto 0;
+  }
+
+  #page-rsvp > .subpage-art,
+  #page-gifts > .gift-heading-art {
+    order: 0;
+  }
+
+  #page-rsvp > .form-card,
+  #page-gifts > .gift-card {
+    order: 1;
+    padding: 22px 18px 20px;
+  }
+
+  #page-rsvp > .tiny-flourish,
+  #page-gifts > .tiny-flourish {
+    order: 2;
+    margin-top: 14px;
+  }
+
+  #page-rsvp > .subpage-art {
+    width: min(92px, 26vw);
+    margin: 0 auto -7px;
+  }
+
+  #page-gifts > .gift-heading-art {
+    width: 78px;
+    height: 100px;
+    margin: 0 auto -7px;
+  }
+
+  #page-rsvp .form-intro,
+  #page-gifts .gift-intro {
+    margin: 8px auto 14px;
+  }
+}
