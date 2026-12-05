@@ -7,7 +7,7 @@ const pageNames = new Set(pages.map((page) => page.dataset.page));
 const isConfigured = Boolean(SUPABASE_URL.trim() && SUPABASE_PUBLISHABLE_KEY.trim());
 const transitionOverlay = document.getElementById("magic-transition");
 let supabaseClient = null, supabaseClientPromise = null, realtimeChannel = null, confirmations = [], isHost = false, transitionBusy = false;
-let homeAdvanceTimer = 0, preInviteFinishTimer = 0, preInviteStarted = false;
+let preInviteFinishTimer = 0, preInviteStarted = false;
 const PRE_INVITE_GIF = "./assets/bailarina%20e%20palco%20gif.gif";
 const PRE_INVITE_STATIC = "./assets/bailarina%20e%20palco%20estatico1.png";
 
@@ -99,7 +99,6 @@ function playTransition(callback, { withCarriage = false } = {}) {
   }, withCarriage ? 2600 : 1320);
 }
 function navigate(name, options = {}) {
-  if (name !== "home") clearTimeout(homeAdvanceTimer);
   if (!pageNames.has(name) || (transitionBusy && !options.force)) return;
   playTransition(() => showPage(name), { withCarriage: options.withCarriage ?? true });
 }
@@ -182,13 +181,6 @@ async function loadConfirmations({ verifyHost = false } = {}) {
   if (error) throw error;
   (data || []).forEach(mergeConfirmation);
 }
-function scheduleAutomaticPreInvite() {
-  clearTimeout(homeAdvanceTimer);
-  homeAdvanceTimer = window.setTimeout(() => {
-    const home = pages.find((page) => page.dataset.page === "home");
-    if (home?.classList.contains("is-active")) navigate("pre-invite");
-  }, 1450);
-}
 async function restoreHostSession() {
   if (!isConfigured) return false;
   try {
@@ -215,8 +207,7 @@ async function initializePublicOrHostView() {
     return;
   }
   isHost = false;
-  showPage("home");
-  scheduleAutomaticPreInvite();
+  showPage("pre-invite");
   document.body.classList.remove("is-booting");
 }
 document.addEventListener("click",(event)=>{
@@ -235,7 +226,7 @@ function finishPreInvite() {
   preInviteArt.classList.add("is-finished");
   if (preInviteStatus) preInviteStatus.textContent = "♡";
   window.setTimeout(() => {
-    if (preInviteArt.classList.contains("is-finished")) navigate("home");
+    if (preInviteArt.classList.contains("is-finished")) navigate("home", { withCarriage: false });
   }, 620);
 }
 function startPreInvite() {
@@ -247,9 +238,9 @@ function startPreInvite() {
   if (preInviteStatus) preInviteStatus.textContent = "A surpresa está começando...";
   preInviteAnimation.addEventListener("load", () => {
     if (!preInviteArt.classList.contains("is-animating")) return;
-    // O GIF tem 123 quadros e duração total de 4.090 ms. A troca ocorre
-    // no fim do último quadro, antes que a repetição automática comece.
-    preInviteFinishTimer = window.setTimeout(finishPreInvite, 4080);
+    // O GIF tem 123 quadros e duração aproximada de 4.090 ms. Troca pela
+    // pose final antes do reinício automático, com margem para atrasos do navegador.
+    preInviteFinishTimer = window.setTimeout(finishPreInvite, 3900);
   }, { once: true });
   preInviteAnimation.addEventListener("error", () => {
     preInviteStarted = false;
@@ -310,6 +301,6 @@ document.getElementById("admin-logout")?.addEventListener("click",async()=>{
 
 applyArtworkSources();
 // Restaura a sessão antes de decidir a tela inicial: anfitriã vai ao painel;
-// visitantes sempre recomeçam pela capa e seguem automaticamente ao pré-convite.
+// visitantes sempre recomeçam pelo pré-convite e, ao concluir a abertura, chegam à capa.
 if (isConfigured) getSupabase().catch((error) => console.warn("Pré-carregamento do Supabase:", error));
 initializePublicOrHostView();
