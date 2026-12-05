@@ -1033,252 +1033,78 @@ body { min-height:0; }
 }
 
 
-/* Ajustes mobile das páginas de confirmação e sugestões. */
+
+
+/* Ajustes consolidados das páginas internas: manter navegação e botão voltar visíveis. */
+#page-rsvp,
+#page-gifts {
+  padding: 64px 22px 24px;
+  gap: 10px;
+}
+#page-rsvp > .back-button,
+#page-gifts > .back-button {
+  order: -1;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  min-height: 42px;
+  margin: 0 auto 10px;
+  padding: 10px 22px 10px 18px;
+  border: 1px solid #d5aa69;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(120deg, #f2a8b2 0%, #e78c9d 52%, #d9798d 100%);
+  box-shadow: 0 8px 19px rgba(211,112,132,.25), inset 0 1px 0 rgba(255,255,255,.48), inset 0 -2px 0 rgba(176,89,108,.12);
+  font-size: 13px;
+  font-weight: 800;
+  visibility: visible;
+  opacity: 1;
+}
+#page-rsvp > .back-button span,
+#page-gifts > .back-button span { color: #fff1ce; }
+#page-rsvp > .back-button:hover,
+#page-gifts > .back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 23px rgba(211,112,132,.32);
+}
+#page-rsvp > .subpage-art,
+#page-gifts > .gift-heading-art { order: 0; }
+#page-rsvp > .form-card,
+#page-gifts > .gift-card { order: 1; }
+#page-rsvp > .tiny-flourish,
+#page-gifts > .tiny-flourish { order: 2; }
+
 @media (max-width: 600px) {
   #page-rsvp,
   #page-gifts {
-    padding: 64px 18px 24px;
+    padding: max(14px, env(safe-area-inset-top)) 18px 20px;
+    gap: 8px;
   }
-
   #page-rsvp > .back-button,
   #page-gifts > .back-button {
-    order: 4;
+    order: -1;
     align-self: center;
-    margin: 18px auto 0;
-  }
-
-  #page-rsvp > .subpage-art,
-  #page-gifts > .gift-heading-art {
-    order: 0;
-  }
-
-  #page-rsvp > .form-card,
-  #page-gifts > .gift-card {
-    order: 1;
-    padding: 22px 18px 20px;
-  }
-
-  #page-rsvp > .tiny-flourish,
-  #page-gifts > .tiny-flourish {
-    order: 2;
-    margin-top: 14px;
-  }
-
-  #page-rsvp > .subpage-art {
-    width: min(92px, 26vw);
-    margin: 0 auto -7px;
-  }
-
-  #page-gifts > .gift-heading-art {
-    width: 78px;
-    height: 100px;
-    margin: 0 auto -7px;
-  }
-
-  #page-rsvp .form-intro,
-  #page-gifts .gift-intro {
-    margin: 8px auto 14px;
-  }
-}
-
-
-/* Correções de enquadramento mobile — convite, presentes e confirmação. */
-@media (max-width: 600px) {
-  /* Mantém palco e bailarina abaixo da área interativa do convite. */
-  .page-invite .layer-invite-stage {
-    transform: translateY(5.5%) !important;
-  }
-  .page-invite .layer-invite-dancer {
-    transform: translateY(18%) !important;
-  }
-
-  /* O retorno das sugestões fica visível no topo, sem empurrar o conteúdo. */
-  #page-gifts {
-    padding-top: 42px;
-    padding-bottom: 20px;
-    gap: 8px;
-  }
-  #page-gifts > .back-button {
-    order: 0;
-    align-self: flex-start;
-    margin: 0 0 2px;
-  }
-  #page-gifts > .gift-heading-art {
-    order: 1;
-    width: 70px;
-    height: 82px;
-    margin: -2px auto -5px;
-  }
-  #page-gifts > .gift-card {
-    order: 2;
-    padding: 18px 16px 16px;
-  }
-  #page-gifts > .tiny-flourish {
-    order: 3;
-    margin-top: 5px;
-  }
-
-  /* Sobe o formulário de confirmação para caber melhor na tela do celular. */
-  #page-rsvp {
-    padding-top: 42px;
-    padding-bottom: 18px;
-    gap: 8px;
+    margin: 0 auto 8px;
   }
   #page-rsvp > .subpage-art {
     width: min(76px, 21vw);
     margin: -2px auto -5px;
   }
-  #page-rsvp > .form-card {
-    padding: 18px 16px 16px;
-  }
-  #page-rsvp .form-intro {
-    margin: 7px auto 11px;
-  }
-}
-
-
-/* Centraliza somente os textos dos botões de localização e presentes. */
-.page-invite .poster-actions .poster-location-link,
-.page-invite .poster-actions [data-go="gifts"] {
-  justify-content: center;
-  text-align: center;
-}
-.page-invite .poster-actions .poster-location-link span,
-.page-invite .poster-actions [data-go="gifts"] span {
-  position: absolute;
-  right: 12px;
-  margin-left: 0;
-}
-
-
-/* Alinhamento preciso: rótulos centralizados independentemente da seta. */
-.page-invite .poster-actions .poster-location-link,
-.page-invite .poster-actions [data-go="gifts"] {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.page-invite .poster-actions .poster-button-label {
-  position: absolute;
-  left: 50%;
-  margin: 0;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  text-align: center;
-}
-.page-invite .poster-actions .poster-location-link > span:last-child,
-.page-invite .poster-actions [data-go="gifts"] > span:last-child {
-  position: absolute;
-  right: 12px;
-  margin: 0;
-}
-
-
-/* Botão de retorno sempre visível no topo das páginas internas no celular. */
-@media (max-width: 600px) {
-  #page-rsvp,
-  #page-gifts {
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: max(14px, env(safe-area-inset-top)) 18px 18px !important;
-    gap: 8px;
-  }
-  #page-rsvp.is-active,
-  #page-gifts.is-active {
-    display: flex;
-  }
-  #page-rsvp > .back-button,
-  #page-gifts > .back-button {
-    position: relative;
-    z-index: 10;
-    order: -1 !important;
-    display: inline-flex !important;
-    flex: 0 0 auto;
-    align-self: flex-start !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    margin: 0 0 4px !important;
-  }
-  #page-rsvp > .subpage-art,
   #page-gifts > .gift-heading-art {
-    order: 0 !important;
-    flex: 0 0 auto;
-    align-self: center;
+    width: 70px;
+    height: 82px;
+    margin: -2px auto -5px;
   }
   #page-rsvp > .form-card,
   #page-gifts > .gift-card {
-    order: 1 !important;
-    flex: 0 0 auto;
+    padding: 18px 16px 16px;
   }
-  #page-rsvp > .tiny-flourish,
-  #page-gifts > .tiny-flourish {
-    order: 2 !important;
-  }
-}
-
-
-/* O retorno fica sempre antes do conteúdo, inclusive em celulares em modo paisagem
-   ou com "versão para computador" ativada. */
-#page-rsvp > .back-button,
-#page-gifts > .back-button {
-  order: -1 !important;
-  align-self: flex-start !important;
-  display: inline-flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  margin: 0 0 8px !important;
-  flex: 0 0 auto;
-}
-@media (hover: none) and (pointer: coarse) {
-  #page-rsvp,
-  #page-gifts {
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-  }
-  #page-rsvp > .back-button,
-  #page-gifts > .back-button {
-    position: relative !important;
-    z-index: 20 !important;
-    order: -1 !important;
-    align-self: flex-start !important;
-  }
-}
-
-
-/* Botão "Voltar ao convite": centralizado no topo e com destaque rosa. */
-#page-rsvp > .back-button,
-#page-gifts > .back-button {
-  align-self: center !important;
-  justify-content: center;
-  min-height: 42px;
-  margin: 0 auto 12px !important;
-  padding: 10px 22px 10px 18px;
-  border: 1px solid #d5aa69;
-  color: #fff;
-  background: linear-gradient(120deg, #f2a8b2 0%, #e78c9d 52%, #d9798d 100%);
-  box-shadow: 0 8px 19px rgba(211,112,132,.25),
-              inset 0 1px 0 rgba(255,255,255,.48),
-              inset 0 -2px 0 rgba(176,89,108,.12);
-  font-size: 13px;
-  font-weight: 800;
-}
-#page-rsvp > .back-button span,
-#page-gifts > .back-button span {
-  color: #fff1ce;
-}
-#page-rsvp > .back-button:hover,
-#page-gifts > .back-button:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(120deg, #f2a8b2 0%, #e78c9d 52%, #d9798d 100%);
-  box-shadow: 0 11px 23px rgba(211,112,132,.32);
-}
-@media (max-width: 600px), (hover: none) and (pointer: coarse) {
-  #page-rsvp > .back-button,
-  #page-gifts > .back-button {
-    align-self: center !important;
-    margin: 0 auto 10px !important;
-  }
+  #page-rsvp .form-intro,
+  #page-gifts .gift-intro { margin: 7px auto 11px; }
+  #page-gifts > .tiny-flourish,
+  #page-rsvp > .tiny-flourish { margin-top: 5px; }
 }
