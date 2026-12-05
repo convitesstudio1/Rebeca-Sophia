@@ -26,11 +26,14 @@ function applyArtworkSources() {
     });
   });
 }
-function replayLayers(page) {
+function replayLayers(page, { animatePage = true } = {}) {
   if (!page) return;
   page.classList.remove("play-layers", "is-entering"); void page.offsetWidth;
-  page.classList.add("play-layers", "is-entering");
-  window.setTimeout(() => page.classList.remove("is-entering"), 1050);
+  page.classList.add("play-layers");
+  if (animatePage) {
+    page.classList.add("is-entering");
+    window.setTimeout(() => page.classList.remove("is-entering"), 1050);
+  }
 }
 function preparePreInvitePreview() {
   const page = document.getElementById("page-pre-invite");
@@ -72,7 +75,7 @@ function resetPreInvite() {
   if (status) status.textContent = "";
   preparePreInvitePreview();
 }
-function showPage(name) {
+function showPage(name, { animatePage = true } = {}) {
   if (!pageNames.has(name)) return;
   if (name === "pre-invite") resetPreInvite();
   if (name === "admin" && !isHost) name = "admin-login";
@@ -81,7 +84,7 @@ function showPage(name) {
     page.hidden = !active; page.classList.toggle("is-active", active);
     page.setAttribute("aria-hidden", String(!active));
   });
-  replayLayers(pages.find((page) => page.dataset.page === name));
+  replayLayers(pages.find((page) => page.dataset.page === name), { animatePage });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function playTransition(callback, { withCarriage = false } = {}) {
@@ -226,7 +229,8 @@ function finishPreInvite() {
   preInviteArt.classList.add("is-finished");
   if (preInviteStatus) preInviteStatus.textContent = "♡";
   window.setTimeout(() => {
-    if (preInviteArt.classList.contains("is-finished")) navigate("home", { withCarriage: false });
+    // A capa entra sem cortina/fade global: somente as camadas da arte surgem.
+    if (preInviteArt.classList.contains("is-finished")) showPage("home", { animatePage: false });
   }, 620);
 }
 function startPreInvite() {
