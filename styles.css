@@ -875,8 +875,15 @@ body { background:radial-gradient(circle at 10% 12%,rgba(255,255,255,.96),transp
 .pre-invite-trigger:focus-visible { outline:3px solid rgba(198,154,76,.55); outline-offset:-7px; }
 .pre-invite-status { position:absolute; z-index:4; left:50%; bottom:2%; margin:0; transform:translateX(-50%); color:#a56f83; font:700 11px Nunito,Arial,sans-serif; text-shadow:0 1px 5px #fff; pointer-events:none; }
 .pre-invite-art.is-finished .pre-invite-animation { opacity:1; }
-.page-invite .layer-combined-ballet { inset:0; z-index:4; width:100%; height:100%; object-fit:fill; }
-.page-invite.play-layers .layer-combined-ballet { animation:art-fade .8s ease-out .55s both; }
+.page-invite .layer-invite-stage {
+  inset:0; z-index:4; width:100%; height:100%; object-fit:fill; opacity:1;
+}
+.page-invite .layer-invite-dancer {
+  z-index:5; left:3%; bottom:15%; width:35%; height:auto; max-width:none;
+  object-fit:contain; opacity:1; transform-origin:bottom left;
+}
+.page-invite.play-layers .layer-invite-stage { animation:art-fade .8s ease-out .55s both; }
+.page-invite.play-layers .layer-invite-dancer { animation:ballet-dancer-arrive .85s cubic-bezier(.2,.8,.2,1) .68s both; }
 @media (max-width:380px) { .page-pre-invite { padding-right:17px; padding-left:17px; } }
 @media (prefers-reduced-motion:reduce) {
   .pre-invite-art.is-animating .pre-invite-sparkles span { animation-duration:.01ms!important; animation-iteration-count:1!important; }
@@ -903,3 +910,21 @@ body { background:radial-gradient(circle at 10% 12%,rgba(255,255,255,.96),transp
 
 /* Evita mostrar a capa pública enquanto a sessão da anfitriã é verificada. */
 .is-booting .app-shell { visibility:hidden; }
+
+
+/* O convite é uma experiência de tela única: não existe conteúdo abaixo para rolar. */
+html, body {
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+body { min-height:0; }
+.app-shell { height:100%; min-height:0; }
+.page {
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
