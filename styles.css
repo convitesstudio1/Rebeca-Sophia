@@ -1259,10 +1259,28 @@ body { min-height:0; }
   touch-action: pan-y;
 }
 @media (max-width: 600px) {
-  #page-admin .guest-list {
-    flex-basis: 58vh;
-    height: 58vh;
-    max-height: 58vh;
-    min-height: 180px;
+  /* Ajusta somente o painel privado à altura visível do celular. */
+  #page-admin.is-active {
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    padding: 58px 18px max(12px, env(safe-area-inset-bottom));
+    justify-content: flex-start;
+    overflow-y: hidden !important;
   }
+  #page-admin > :not(.guest-list) { flex: 0 0 auto; }
+  #page-admin .admin-panel-heading { margin: 0 0 8px; }
+  #page-admin .admin-panel-heading h2 { font-size: 29px; }
+  #page-admin .admin-stats { margin-bottom: 8px; }
+  #page-admin .stat-card { padding: 8px 12px; }
+  #page-admin .admin-explainer { margin: 0 0 8px; }
+  #page-admin .guest-list {
+    flex: 1 1 0;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    padding-bottom: 14px;
+    scroll-padding-bottom: 14px;
+  }
+  #page-admin .admin-back { margin-top: 8px; min-height: 40px; padding: 8px 12px; }
 }
