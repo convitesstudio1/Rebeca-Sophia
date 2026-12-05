@@ -928,3 +928,92 @@ body { min-height:0; }
   overflow:hidden;
   overscroll-behavior:none;
 }
+
+
+/* Entrada da capa após o pré-convite: a cena compartilhada permanece;
+   apenas os sapatinhos e os textos recebem a nova entrada mágica. */
+.page-home.play-layers .layer-background,
+.page-home.play-layers .layer-dancer,
+.page-home.play-layers .layer-stage {
+  opacity:1 !important;
+  animation:none !important;
+  filter:none;
+}
+
+.page-home.play-layers .layer-shoes {
+  animation:ballet-shoes-magical-in 1.45s cubic-bezier(.2,.85,.22,1.18) .12s both;
+}
+.page-home.play-layers .layer-text {
+  animation:
+    ballet-text-magical-in 1.35s cubic-bezier(.18,.82,.22,1.12) .38s both,
+    ballet-text-float 4.8s ease-in-out 1.73s infinite;
+  transform-origin:50% 50%;
+}
+
+@keyframes ballet-shoes-magical-in {
+  0% {
+    opacity:0;
+    transform:translateY(-30px) rotate(-11deg) scale(.78);
+    filter:blur(4px) drop-shadow(0 0 0 rgba(255,222,166,0));
+  }
+  48% {
+    opacity:1;
+    transform:translateY(5px) rotate(5deg) scale(1.07);
+    filter:blur(0) drop-shadow(0 0 13px rgba(255,220,157,.85));
+  }
+  70% {
+    transform:translateY(-3px) rotate(-2deg) scale(.98);
+    filter:drop-shadow(0 0 9px rgba(255,220,157,.58));
+  }
+  86% {
+    transform:translateY(1px) rotate(1deg) scale(1.015);
+  }
+  100% {
+    opacity:1;
+    transform:translateY(0) rotate(0) scale(1);
+    filter:drop-shadow(0 2px 7px rgba(255,220,157,.2));
+  }
+}
+
+@keyframes ballet-text-magical-in {
+  0% {
+    opacity:0;
+    transform:translate(-50%,22px) scale(.9) rotate(-1.5deg);
+    filter:blur(5px) drop-shadow(0 0 0 rgba(255,220,238,0));
+  }
+  48% {
+    opacity:1;
+    transform:translate(-50%,-5px) scale(1.035) rotate(.8deg);
+    filter:blur(0) drop-shadow(0 0 16px rgba(255,220,238,.95));
+  }
+  72% {
+    transform:translate(-50%,2px) scale(.99) rotate(-.35deg);
+    filter:drop-shadow(0 0 10px rgba(255,220,238,.62));
+  }
+  100% {
+    opacity:1;
+    transform:translate(-50%,0) scale(1) rotate(0);
+    filter:drop-shadow(0 3px 9px rgba(236,160,191,.16));
+  }
+}
+
+@keyframes ballet-text-float {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -7px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .page-home.play-layers .layer-shoes {
+    animation:none !important;
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
+  }
+  .page-home.play-layers .layer-text {
+    animation:none !important;
+    opacity:1 !important;
+    filter:none !important;
+    transform:translateX(-50%) !important;
+    translate:0 0 !important;
+  }
+}
