@@ -207,9 +207,45 @@ function renderGuestList() {
     const name = document.createElement("span"); name.className = "guest-name"; name.textContent = entry.names;
     const date = document.createElement("span"); date.className = "guest-date"; date.textContent = "Confirmado em " + formatDate(entry.created_at);
     details.append(name,date);
-    const heart = document.createElement("span"); heart.className = "guest-heart"; heart.textContent = "♡";
-    row.append(number,details,heart); list.append(row);
+    const actions = document.createElement("div"); actions.className = "guest-actions";
+    const edit = document.createElement("button"); edit.type = "button"; edit.className = "guest-action guest-edit"; edit.textContent = "Editar"; edit.setAttribute("aria-label","Editar nome de " + entry.names);
+    edit.addEventListener("click", () => editGuestName(entry));
+    const remove = document.createElement("button"); remove.type = "button"; remove.className = "guest-action guest-delete"; remove.textContent = "Excluir"; remove.setAttribute("aria-label","Excluir confirmação de " + entry.names);
+    remove.addEventListener("click", () => deleteGuest(entry));
+    actions.append(edit,remove);
+    row.append(number,details,actions); list.append(row);
   });
+}
+async function editGuestName(entry) {
+  if (!isHost || !entry?.id) return;
+  const nextName = window.prompt("Editar nome(s) da confirmação:", entry.names || "");
+  if (nextName === null) return;
+  const names = nextName.trim().replace(/\\s+/g," ");
+  if (names.length < 2 || names.length > 200) { window.alert("Informe um nome entre 2 e 200 caracteres."); return; }
+  try {
+    const client = await getSupabase();
+    const {data,error} = await client.from("confirmations").update({names}).eq("id",entry.id).select("id,names,created_at").single();
+    if (error) throw error;
+    confirmations = confirmations.map(item => item.id === entry.id ? data : item);
+    renderGuestList();
+  } catch (error) {
+    console.error(error);
+    window.alert("Não foi possível editar este nome. Verifique as permissões de atualização da tabela no Supabase.");
+  }
+}
+async function deleteGuest(entry) {
+  if (!isHost || !entry?.id) return;
+  if (!window.confirm("Excluir a confirmação de \"" + entry.names + "\"? Esta ação não poderá ser desfeita.")) return;
+  try {
+    const client = await getSupabase();
+    const {error} = await client.from("confirmations").delete().eq("id",entry.id);
+    if (error) throw error;
+    confirmations = confirmations.filter(item => item.id !== entry.id);
+    renderGuestList();
+  } catch (error) {
+    console.error(error);
+    window.alert("Não foi possível excluir esta confirmação. Verifique as permissões de exclusão da tabela no Supabase.");
+  }
 }
 function mergeConfirmation(entry) {
   if (!entry?.id || confirmations.some((item) => item.id === entry.id)) return;
@@ -229,6 +265,14 @@ async function loadConfirmations({ verifyHost = false } = {}) {
   if (realtimeChannel) await client.removeChannel(realtimeChannel);
   realtimeChannel = client.channel("rebeca-sophia-confirmations-live")
     .on("postgres_changes",{event:"INSERT",schema:"public",table:"confirmations"},(payload)=>mergeConfirmation(payload.new))
+    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"confirmations"},(payload)=>{
+      confirmations = confirmations.map(item => item.id === payload.new.id ? payload.new : item);
+      renderGuestList();
+    })
+    .on("postgres_changes",{event:"DELETE",schema:"public",table:"confirmations"},(payload)=>{
+      confirmations = confirmations.filter(item => item.id !== payload.old.id);
+      renderGuestList();
+    })
     .subscribe((status)=>{
       if (status === "SUBSCRIBED") setLiveStatus("Ao vivo",true);
       else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setLiveStatus("Reconectando...");
