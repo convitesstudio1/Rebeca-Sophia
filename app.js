@@ -33,14 +33,14 @@ function replayLayers(page) {
   window.setTimeout(() => page.classList.remove("is-entering"), 1050);
 }
 function preparePreInvitePreview() {
-  const art = document.getElementById("pre-invite-art");
+  const page = document.getElementById("page-pre-invite");
   const preview = document.getElementById("pre-invite-preview");
-  if (!art || !preview) return;
+  if (!page || !preview) return;
   preview.classList.remove("is-visible");
   const firstFrame = new Image();
   firstFrame.decoding = "async";
   firstFrame.onload = () => {
-    if (!art.classList.contains("is-active")) return;
+    if (!page.classList.contains("is-active")) return;
     const context = preview.getContext("2d");
     if (!context) return;
     preview.width = firstFrame.naturalWidth;
@@ -49,7 +49,7 @@ function preparePreInvitePreview() {
     context.drawImage(firstFrame, 0, 0);
     preview.classList.add("is-visible");
     firstFrame.onload = null;
-    firstFrame.src = "";
+    firstFrame.onerror = null;
   };
   firstFrame.onerror = () => {
     preview.classList.remove("is-visible");
