@@ -1141,3 +1141,36 @@ body { min-height:0; }
     flex-shrink: 0;
   }
 }
+
+
+/* Ajuste específico confirmado pelos prints do celular:
+   centraliza o botão e impede que o acesso da anfitriã o cubra. */
+@media (max-width: 600px) {
+  #page-rsvp.is-active > button.back-button,
+  #page-gifts.is-active > button.back-button {
+    position: relative !important;
+    z-index: 50 !important;
+    display: inline-flex !important;
+    align-self: center !important;
+    justify-self: center !important;
+    order: -1 !important;
+    width: max-content !important;
+    max-width: calc(100% - 24px) !important;
+    min-height: 42px !important;
+    margin: 0 auto 10px !important;
+    padding: 10px 22px 10px 18px !important;
+    border: 1px solid #d5aa69 !important;
+    border-radius: 999px !important;
+    color: #fff !important;
+    background: linear-gradient(120deg, #f2a8b2 0%, #e78c9d 52%, #d9798d 100%) !important;
+    box-shadow: 0 8px 19px rgba(211,112,132,.25), inset 0 1px 0 rgba(255,255,255,.48) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #page-rsvp.is-active > button.back-button span,
+  #page-gifts.is-active > button.back-button span {
+    color: #fff1ce !important;
+  }
+}
