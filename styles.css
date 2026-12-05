@@ -1135,3 +1135,17 @@ body { min-height:0; }
     margin: 7px auto 11px;
   }
 }
+
+
+/* Centraliza somente os textos dos botões de localização e presentes. */
+.page-invite .poster-actions .poster-location-link,
+.page-invite .poster-actions [data-go="gifts"] {
+  justify-content: center;
+  text-align: center;
+}
+.page-invite .poster-actions .poster-location-link span,
+.page-invite .poster-actions [data-go="gifts"] span {
+  position: absolute;
+  right: 12px;
+  margin-left: 0;
+}
