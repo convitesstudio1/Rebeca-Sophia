@@ -1218,3 +1218,31 @@ body { min-height:0; }
     order: 2 !important;
   }
 }
+
+
+/* O retorno fica sempre antes do conteúdo, inclusive em celulares em modo paisagem
+   ou com "versão para computador" ativada. */
+#page-rsvp > .back-button,
+#page-gifts > .back-button {
+  order: -1 !important;
+  align-self: flex-start !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin: 0 0 8px !important;
+  flex: 0 0 auto;
+}
+@media (hover: none) and (pointer: coarse) {
+  #page-rsvp,
+  #page-gifts {
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+  }
+  #page-rsvp > .back-button,
+  #page-gifts > .back-button {
+    position: relative !important;
+    z-index: 20 !important;
+    order: -1 !important;
+    align-self: flex-start !important;
+  }
+}
