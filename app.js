@@ -210,10 +210,14 @@ async function restoreHostSession() {
 }
 async function initializePublicOrHostView() {
   const hostSessionRestored = await restoreHostSession();
-  if (hostSessionRestored) return;
+  if (hostSessionRestored) {
+    document.body.classList.remove("is-booting");
+    return;
+  }
   isHost = false;
   showPage("home");
   scheduleAutomaticPreInvite();
+  document.body.classList.remove("is-booting");
 }
 document.addEventListener("click",(event)=>{
   const button = event.target.closest("[data-go]"); if (button) navigate(button.dataset.go);

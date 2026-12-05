@@ -900,3 +900,6 @@ body { background:radial-gradient(circle at 10% 12%,rgba(255,255,255,.96),transp
   align-items:flex-start; padding:7% 14px 0;
 }
 .pre-invite-trigger span { font-size:12px; padding:13px 22px; }
+
+/* Evita mostrar a capa pública enquanto a sessão da anfitriã é verificada. */
+.is-booting .app-shell { visibility:hidden; }
