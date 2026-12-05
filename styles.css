@@ -1174,3 +1174,55 @@ body { min-height:0; }
     color: #fff1ce !important;
   }
 }
+
+
+/* Painel da anfitriã: lista rolável e ações individuais por confirmação. */
+#page-admin {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.guest-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(62vh, 620px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 5px 8px 0;
+  gap: 9px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #e3b6b5 transparent;
+}
+.guest-row { flex: 0 0 auto; }
+.guest-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+.guest-action {
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid #efd9d3;
+  border-radius: 999px;
+  color: #a66b75;
+  background: #fff8f6;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.guest-delete {
+  color: #a34f5d;
+  border-color: #edc7c8;
+  background: #fff0f1;
+}
+.guest-action:active { transform: scale(.97); }
+@media (max-width: 420px) {
+  .guest-row { gap: 7px; padding: 10px 8px; }
+  .guest-index { flex-basis: 28px; height: 28px; font-size: 15px; }
+  .guest-actions { flex-direction: column; gap: 4px; }
+  .guest-action { min-height: 28px; width: 58px; padding: 4px 5px; font-size: 9px; }
+  .guest-list { max-height: 62vh; }
+}
