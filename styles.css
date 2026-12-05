@@ -881,3 +881,22 @@ body { background:radial-gradient(circle at 10% 12%,rgba(255,255,255,.96),transp
 @media (prefers-reduced-motion:reduce) {
   .pre-invite-art.is-animating .pre-invite-sparkles span { animation-duration:.01ms!important; animation-iteration-count:1!important; }
 }
+
+
+/* Ajustes finais do pré-convite: quadro inicial visível, fundo só após o toque,
+   botão no topo e animação da bailarina em todas as transições de página. */
+.pre-invite-background { opacity:0; transition:opacity .55s ease; }
+.pre-invite-art.is-animating .pre-invite-background { opacity:1; }
+.pre-invite-preview {
+  position:absolute; z-index:1; inset:0; display:block; width:100%; height:100%;
+  object-fit:fill; opacity:0; transition:opacity .2s ease;
+  pointer-events:none; user-select:none;
+}
+.pre-invite-preview.is-visible { opacity:1; }
+.pre-invite-animation { z-index:2; opacity:0; }
+.pre-invite-art.is-animating .pre-invite-animation,
+.pre-invite-art.is-finished .pre-invite-animation { opacity:1; }
+.pre-invite-trigger {
+  align-items:flex-start; padding:7% 14px 0;
+}
+.pre-invite-trigger span { font-size:12px; padding:13px 22px; }
