@@ -22,6 +22,26 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare lightweight sharing preview
+        run: |
+          python3 -m pip install Pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          src = Image.open("assets/preview.png").convert("RGBA")
+          bg = Image.new("RGBA", src.size, "#fff0f4")
+          bg.alpha_composite(src)
+          art = ImageOps.contain(bg.convert("RGB"), (600, 800), Image.Resampling.LANCZOS)
+          canvas = Image.new("RGB", (600, 800), "#fff0f4")
+          canvas.paste(art, ((600-art.width)//2, (800-art.height)//2))
+          out = Path("assets/preview-share.jpg")
+          for quality in (88, 80, 70, 60, 50):
+              canvas.save(out, "JPEG", quality=quality, optimize=True)
+              if out.stat().st_size <= 250000:
+                  break
+          assert out.stat().st_size <= 250000
+          print("Preview bytes:", out.stat().st_size)
+          PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
