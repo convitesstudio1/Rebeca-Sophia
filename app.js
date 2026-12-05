@@ -8,6 +8,8 @@ const isConfigured = Boolean(SUPABASE_URL.trim() && SUPABASE_PUBLISHABLE_KEY.tri
 const transitionOverlay = document.getElementById("magic-transition");
 let supabaseClient = null, supabaseClientPromise = null, realtimeChannel = null, confirmations = [], isHost = false, transitionBusy = false;
 let homeAdvanceTimer = 0, preInviteFinishTimer = 0, preInviteStarted = false;
+const PRE_INVITE_GIF = "./assets/bailarina%20e%20palco%20gif.gif";
+const PRE_INVITE_STATIC = "./assets/bailarina%20e%20palco%20estatico1.png";
 
 const artworkMap = {
   background: "./assets/background.webp",
@@ -30,17 +32,45 @@ function replayLayers(page) {
   page.classList.add("play-layers", "is-entering");
   window.setTimeout(() => page.classList.remove("is-entering"), 1050);
 }
+function preparePreInvitePreview() {
+  const page = document.getElementById("page-pre-invite");
+  const preview = document.getElementById("pre-invite-preview");
+  if (!page || !preview) return;
+  preview.classList.remove("is-visible");
+  const firstFrame = new Image();
+  firstFrame.decoding = "async";
+  firstFrame.onload = () => {
+    if (!page.classList.contains("is-active")) return;
+    const context = preview.getContext("2d");
+    if (!context) return;
+    preview.width = firstFrame.naturalWidth;
+    preview.height = firstFrame.naturalHeight;
+    context.clearRect(0, 0, preview.width, preview.height);
+    context.drawImage(firstFrame, 0, 0);
+    preview.classList.add("is-visible");
+    firstFrame.onload = null;
+    firstFrame.onerror = null;
+  };
+  firstFrame.onerror = () => {
+    preview.classList.remove("is-visible");
+    console.warn("Não foi possível preparar o primeiro quadro do pré-convite.");
+  };
+  firstFrame.src = PRE_INVITE_GIF;
+}
 function resetPreInvite() {
   const art = document.getElementById("pre-invite-art");
   const animation = document.getElementById("pre-invite-animation");
+  const preview = document.getElementById("pre-invite-preview");
   const trigger = document.getElementById("pre-invite-trigger");
   const status = document.getElementById("pre-invite-status");
   clearTimeout(preInviteFinishTimer);
   preInviteStarted = false;
   if (animation) animation.removeAttribute("src");
+  if (preview) { preview.width = 0; preview.height = 0; preview.classList.remove("is-visible"); }
   art?.classList.remove("is-animating", "is-finished");
   if (trigger) { trigger.disabled = false; trigger.removeAttribute("aria-hidden"); }
   if (status) status.textContent = "";
+  preparePreInvitePreview();
 }
 function showPage(name) {
   if (!pageNames.has(name)) return;
@@ -71,7 +101,7 @@ function playTransition(callback, { withCarriage = false } = {}) {
 function navigate(name, options = {}) {
   if (name !== "home") clearTimeout(homeAdvanceTimer);
   if (!pageNames.has(name) || (transitionBusy && !options.force)) return;
-  playTransition(() => showPage(name), { withCarriage: options.withCarriage ?? ["rsvp", "gifts"].includes(name) });
+  playTransition(() => showPage(name), { withCarriage: options.withCarriage ?? true });
 }
 function setFeedback(el, message) { if (el) el.textContent = message; }
 function setBusy(button, busy, label) {
@@ -152,26 +182,38 @@ async function loadConfirmations({ verifyHost = false } = {}) {
   if (error) throw error;
   (data || []).forEach(mergeConfirmation);
 }
-async function revealHome() {
-  showPage(isHost ? "admin" : "home");
-  if (!isHost) {
-    clearTimeout(homeAdvanceTimer);
-    homeAdvanceTimer = window.setTimeout(() => {
-      const home = pages.find((page) => page.dataset.page === "home");
-      if (home?.classList.contains("is-active")) navigate("pre-invite", { withCarriage: false });
-    }, 1450);
-  }
-  if (isHost) { try { confirmations=[]; renderGuestList(); await loadConfirmations(); } catch(e) { console.error(e); setLiveStatus("Falha ao conectar"); } }
+function scheduleAutomaticPreInvite() {
+  clearTimeout(homeAdvanceTimer);
+  homeAdvanceTimer = window.setTimeout(() => {
+    const home = pages.find((page) => page.dataset.page === "home");
+    if (home?.classList.contains("is-active")) navigate("pre-invite");
+  }, 1450);
 }
 async function restoreHostSession() {
-  if (!isConfigured) return;
+  if (!isConfigured) return false;
   try {
     const client = await getSupabase(), {data,error} = await client.auth.getSession();
-    if (error) throw error; if (!data.session) return;
+    if (error) throw error;
+    if (!data.session) return false;
     const host = await checkHostAccess(client);
-    if (!host) { await client.auth.signOut(); return; }
-    isHost = true; showPage("admin"); confirmations=[]; renderGuestList(); await loadConfirmations();
-  } catch (e) { console.warn("Não foi possível restaurar a sessão da anfitriã:",e); }
+    if (!host) { await client.auth.signOut(); return false; }
+    isHost = true;
+    showPage("admin");
+    confirmations=[];
+    renderGuestList();
+    try { await loadConfirmations(); } catch (e) { console.error(e); setLiveStatus("Falha ao conectar"); }
+    return true;
+  } catch (e) {
+    console.warn("Não foi possível restaurar a sessão da anfitriã:",e);
+    return false;
+  }
+}
+async function initializePublicOrHostView() {
+  const hostSessionRestored = await restoreHostSession();
+  if (hostSessionRestored) return;
+  isHost = false;
+  showPage("home");
+  scheduleAutomaticPreInvite();
 }
 document.addEventListener("click",(event)=>{
   const button = event.target.closest("[data-go]"); if (button) navigate(button.dataset.go);
@@ -180,36 +222,42 @@ document.addEventListener("click",(event)=>{
 const preInviteTrigger = document.getElementById("pre-invite-trigger");
 const preInviteArt = document.getElementById("pre-invite-art");
 const preInviteAnimation = document.getElementById("pre-invite-animation");
+const preInvitePreview = document.getElementById("pre-invite-preview");
 const preInviteStatus = document.getElementById("pre-invite-status");
 function finishPreInvite() {
   if (!preInviteArt?.classList.contains("is-animating")) return;
-  preInviteAnimation.src = "./assets/bailarina%20e%20palco%20estatico1.png";
+  preInviteAnimation.src = PRE_INVITE_STATIC;
+  preInvitePreview?.classList.remove("is-visible");
   preInviteArt.classList.add("is-finished");
   if (preInviteStatus) preInviteStatus.textContent = "♡";
   window.setTimeout(() => {
-    if (preInviteArt.classList.contains("is-finished")) navigate("invite", { withCarriage: false });
+    if (preInviteArt.classList.contains("is-finished")) navigate("home");
   }, 620);
 }
 function startPreInvite() {
   if (preInviteStarted || !preInviteAnimation || !preInviteArt) return;
   preInviteStarted = true;
   preInviteArt.classList.add("is-animating");
+  preInvitePreview?.classList.remove("is-visible");
   if (preInviteTrigger) { preInviteTrigger.disabled = true; preInviteTrigger.setAttribute("aria-hidden", "true"); }
   if (preInviteStatus) preInviteStatus.textContent = "A surpresa está começando...";
   preInviteAnimation.addEventListener("load", () => {
     if (!preInviteArt.classList.contains("is-animating")) return;
-    preInviteFinishTimer = window.setTimeout(finishPreInvite, 4090);
+    // O GIF tem 123 quadros e duração total de 4.090 ms. A troca ocorre
+    // no fim do último quadro, antes que a repetição automática comece.
+    preInviteFinishTimer = window.setTimeout(finishPreInvite, 4080);
   }, { once: true });
   preInviteAnimation.addEventListener("error", () => {
     preInviteStarted = false;
     preInviteArt.classList.remove("is-animating");
+    preInvitePreview?.classList.add("is-visible");
     if (preInviteTrigger) { preInviteTrigger.disabled = false; preInviteTrigger.removeAttribute("aria-hidden"); }
-    if (preInviteStatus) preInviteStatus.textContent = "Não foi possível carregar a animação. Toque para tentar novamente.";
+    if (preInviteStatus) preInviteStatus.textContent = "Não foi possível carregar a animação. Aperte para tentar novamente.";
   }, { once: true });
-  preInviteAnimation.src = "./assets/bailarina%20e%20palco%20gif.gif";
+  preInviteAnimation.src = PRE_INVITE_GIF;
 }
 preInviteTrigger?.addEventListener("click", startPreInvite);
-document.getElementById("admin-open")?.addEventListener("click",()=>navigate(isHost?"admin":"admin-login",{withCarriage:false}));
+document.getElementById("admin-open")?.addEventListener("click",()=>navigate(isHost?"admin":"admin-login"));
 
 document.getElementById("rsvp-form")?.addEventListener("submit",async(event)=>{
   event.preventDefault();
@@ -222,7 +270,7 @@ document.getElementById("rsvp-form")?.addEventListener("submit",async(event)=>{
   try {
     const client=await getSupabase();
     const {error}=await client.from("confirmations").insert({names,confirmation_text:"Confirmo minha presença"});
-    if (error) throw error; form.reset(); navigate("thanks",{withCarriage:false});
+    if (error) throw error; form.reset(); navigate("thanks");
   } catch(e) { console.error(e); setFeedback(feedback,"Não foi possível registrar agora. Tente novamente em instantes."); }
   finally { setBusy(submit,false); }
 });
@@ -240,7 +288,7 @@ document.getElementById("admin-form")?.addEventListener("submit",async(event)=>{
     if (error) throw error;
     const host=await checkHostAccess(client);
     if (!host) { await client.auth.signOut(); throw new Error("Esta conta ainda não foi autorizada como anfitriã."); }
-    isHost=true; form.reset(); showPage("admin"); confirmations=[]; renderGuestList(); await loadConfirmations();
+    isHost=true; form.reset(); confirmations=[]; renderGuestList(); navigate("admin"); await loadConfirmations();
   } catch(e) {
     console.error(e); setFeedback(feedback,e.message==="Invalid login credentials"?"Usuário ou senha incorretos.":(e.message||"Não foi possível entrar."));
     if (supabaseClient) { try { await supabaseClient.auth.signOut(); } catch {} }
@@ -253,10 +301,11 @@ document.getElementById("admin-logout")?.addEventListener("click",async()=>{
   if (client && realtimeChannel) await client.removeChannel(realtimeChannel);
   realtimeChannel=null; confirmations=[]; isHost=false;
   if (client) await client.auth.signOut();
-  navigate("home",{withCarriage:false});
+  navigate("home");
 });
 
-applyArtworkSources(); revealHome();
-// Aquece o cliente enquanto o convidado explora o convite, evitando carregar a biblioteca no envio.
+applyArtworkSources();
+// Restaura a sessão antes de decidir a tela inicial: anfitriã vai ao painel;
+// visitantes sempre recomeçam pela capa e seguem automaticamente ao pré-convite.
 if (isConfigured) getSupabase().catch((error) => console.warn("Pré-carregamento do Supabase:", error));
-restoreHostSession();
+initializePublicOrHostView();
