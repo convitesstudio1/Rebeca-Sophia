@@ -223,6 +223,30 @@ const preInviteAnimation = document.getElementById("pre-invite-animation");
 const preInvitePreview = document.getElementById("pre-invite-preview");
 const preInviteStatus = document.getElementById("pre-invite-status");
 const preInviteMusic = document.getElementById("pre-invite-music");
+let preInviteMusicStarted = false;
+let preInviteMusicAttempt = null;
+function startPreInviteMusic() {
+  if (!preInviteMusic || preInviteMusicStarted || preInviteMusicAttempt) return;
+  try {
+    preInviteMusic.muted = false;
+    preInviteMusic.volume = 1;
+    const playback = preInviteMusic.play();
+    if (playback && typeof playback.then === "function") {
+      preInviteMusicAttempt = playback.then(() => {
+        preInviteMusicStarted = true;
+        preInviteMusicAttempt = null;
+      }).catch((error) => {
+        preInviteMusicAttempt = null;
+        console.warn("Não foi possível iniciar a música do convite:", error);
+      });
+    } else {
+      preInviteMusicStarted = true;
+    }
+  } catch (error) {
+    preInviteMusicAttempt = null;
+    console.warn("Não foi possível iniciar a música do convite:", error);
+  }
+}
 function finishPreInvite() {
   if (!preInviteArt?.classList.contains("is-animating")) return;
   preInviteAnimation.src = PRE_INVITE_STATIC;
@@ -237,13 +261,8 @@ function finishPreInvite() {
 function startPreInvite() {
   if (preInviteStarted || !preInviteAnimation || !preInviteArt) return;
   preInviteStarted = true;
-  // Inicia a trilha dentro do próprio primeiro clique/toque, respeitando a política
-  // de reprodução dos navegadores móveis. A música continua nas páginas seguintes.
-  if (preInviteMusic) {
-    if (preInviteMusic.ended) preInviteMusic.currentTime = 0;
-    const musicPlayback = preInviteMusic.play();
-    musicPlayback?.catch((error) => console.warn("Não foi possível iniciar a música do convite:", error));
-  }
+  // Segunda tentativa no click, caso o navegador não tenha aceitado pointer/touch.
+  startPreInviteMusic();
   preInviteArt.classList.add("is-animating");
   preInvitePreview?.classList.remove("is-visible");
   if (preInviteTrigger) { preInviteTrigger.disabled = true; preInviteTrigger.setAttribute("aria-hidden", "true"); }
@@ -263,6 +282,10 @@ function startPreInvite() {
   }, { once: true });
   preInviteAnimation.src = PRE_INVITE_GIF;
 }
+// Em celulares, tenta iniciar o áudio no começo do gesto (pointer/touch),
+ // e mantém o click como fallback para Safari e navegadores sem Pointer Events.
+preInviteTrigger?.addEventListener("pointerdown", startPreInviteMusic, { passive: true });
+preInviteTrigger?.addEventListener("touchstart", startPreInviteMusic, { passive: true });
 preInviteTrigger?.addEventListener("click", startPreInvite);
 document.getElementById("admin-open")?.addEventListener("click",()=>navigate(isHost?"admin":"admin-login"));
 
