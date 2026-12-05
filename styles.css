@@ -1080,3 +1080,58 @@ body { min-height:0; }
     margin: 8px auto 14px;
   }
 }
+
+
+/* Correções de enquadramento mobile — convite, presentes e confirmação. */
+@media (max-width: 600px) {
+  /* Mantém palco e bailarina abaixo da área interativa do convite. */
+  .page-invite .layer-invite-stage {
+    transform: translateY(5.5%) !important;
+  }
+  .page-invite .layer-invite-dancer {
+    transform: translateY(18%) !important;
+  }
+
+  /* O retorno das sugestões fica visível no topo, sem empurrar o conteúdo. */
+  #page-gifts {
+    padding-top: 42px;
+    padding-bottom: 20px;
+    gap: 8px;
+  }
+  #page-gifts > .back-button {
+    order: 0;
+    align-self: flex-start;
+    margin: 0 0 2px;
+  }
+  #page-gifts > .gift-heading-art {
+    order: 1;
+    width: 70px;
+    height: 82px;
+    margin: -2px auto -5px;
+  }
+  #page-gifts > .gift-card {
+    order: 2;
+    padding: 18px 16px 16px;
+  }
+  #page-gifts > .tiny-flourish {
+    order: 3;
+    margin-top: 5px;
+  }
+
+  /* Sobe o formulário de confirmação para caber melhor na tela do celular. */
+  #page-rsvp {
+    padding-top: 42px;
+    padding-bottom: 18px;
+    gap: 8px;
+  }
+  #page-rsvp > .subpage-art {
+    width: min(76px, 21vw);
+    margin: -2px auto -5px;
+  }
+  #page-rsvp > .form-card {
+    padding: 18px 16px 16px;
+  }
+  #page-rsvp .form-intro {
+    margin: 7px auto 11px;
+  }
+}
