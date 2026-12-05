@@ -879,7 +879,7 @@ body { background:radial-gradient(circle at 10% 12%,rgba(255,255,255,.96),transp
   inset:0; z-index:4; width:100%; height:100%; object-fit:fill; opacity:1;
 }
 .page-invite .layer-invite-dancer {
-  z-index:5; left:3%; bottom:15%; width:35%; height:auto; max-width:none;
+  z-index:5; left:3%; bottom:15%; width:22%; max-width:92px; height:auto;
   object-fit:contain; opacity:1; transform-origin:bottom left;
 }
 .page-invite.play-layers .layer-invite-stage { animation:art-fade .8s ease-out .55s both; }
@@ -1016,4 +1016,18 @@ body { min-height:0; }
     transform:translateX(-50%) !important;
     translate:0 0 !important;
   }
+}
+
+/* Local do evento e acesso direto ao mapa no convite principal. */
+.page-invite .invite-meta-row--location strong {
+  max-width:72%;
+  line-height:1.2;
+}
+.page-invite .poster-location-link {
+  color:#a66c71;
+  background:linear-gradient(135deg,#fffefa,#fff0ef);
+  border-color:#efd3d0;
+}
+@media (max-width:380px) {
+  .page-invite .invite-meta-row--location strong { max-width:100%; }
 }
