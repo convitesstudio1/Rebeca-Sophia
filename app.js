@@ -222,6 +222,7 @@ const preInviteArt = document.getElementById("pre-invite-art");
 const preInviteAnimation = document.getElementById("pre-invite-animation");
 const preInvitePreview = document.getElementById("pre-invite-preview");
 const preInviteStatus = document.getElementById("pre-invite-status");
+const preInviteMusic = document.getElementById("pre-invite-music");
 function finishPreInvite() {
   if (!preInviteArt?.classList.contains("is-animating")) return;
   preInviteAnimation.src = PRE_INVITE_STATIC;
@@ -236,6 +237,13 @@ function finishPreInvite() {
 function startPreInvite() {
   if (preInviteStarted || !preInviteAnimation || !preInviteArt) return;
   preInviteStarted = true;
+  // Inicia a trilha dentro do próprio primeiro clique/toque, respeitando a política
+  // de reprodução dos navegadores móveis. A música continua nas páginas seguintes.
+  if (preInviteMusic) {
+    if (preInviteMusic.ended) preInviteMusic.currentTime = 0;
+    const musicPlayback = preInviteMusic.play();
+    musicPlayback?.catch((error) => console.warn("Não foi possível iniciar a música do convite:", error));
+  }
   preInviteArt.classList.add("is-animating");
   preInvitePreview?.classList.remove("is-visible");
   if (preInviteTrigger) { preInviteTrigger.disabled = true; preInviteTrigger.setAttribute("aria-hidden", "true"); }
