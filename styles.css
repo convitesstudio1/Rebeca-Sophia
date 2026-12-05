@@ -1149,3 +1149,27 @@ body { min-height:0; }
   right: 12px;
   margin-left: 0;
 }
+
+
+/* Alinhamento preciso: rótulos centralizados independentemente da seta. */
+.page-invite .poster-actions .poster-location-link,
+.page-invite .poster-actions [data-go="gifts"] {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.page-invite .poster-actions .poster-button-label {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+}
+.page-invite .poster-actions .poster-location-link > span:last-child,
+.page-invite .poster-actions [data-go="gifts"] > span:last-child {
+  position: absolute;
+  right: 12px;
+  margin: 0;
+}
