@@ -1246,3 +1246,39 @@ body { min-height:0; }
     align-self: flex-start !important;
   }
 }
+
+
+/* Botão "Voltar ao convite": centralizado no topo e com destaque rosa. */
+#page-rsvp > .back-button,
+#page-gifts > .back-button {
+  align-self: center !important;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0 auto 12px !important;
+  padding: 10px 22px 10px 18px;
+  border: 1px solid #d5aa69;
+  color: #fff;
+  background: linear-gradient(120deg, #f2a8b2 0%, #e78c9d 52%, #d9798d 100%);
+  box-shadow: 0 8px 19px rgba(211,112,132,.25),
+              inset 0 1px 0 rgba(255,255,255,.48),
+              inset 0 -2px 0 rgba(176,89,108,.12);
+  font-size: 13px;
+  font-weight: 800;
+}
+#page-rsvp > .back-button span,
+#page-gifts > .back-button span {
+  color: #fff1ce;
+}
+#page-rsvp > .back-button:hover,
+#page-gifts > .back-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(120deg, #f2a8b2 0%, #e78c9d 52%, #d9798d 100%);
+  box-shadow: 0 11px 23px rgba(211,112,132,.32);
+}
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  #page-rsvp > .back-button,
+  #page-gifts > .back-button {
+    align-self: center !important;
+    margin: 0 auto 10px !important;
+  }
+}
