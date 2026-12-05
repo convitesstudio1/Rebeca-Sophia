@@ -1226,3 +1226,43 @@ body { min-height:0; }
   .guest-action { min-height: 28px; width: 58px; padding: 4px 5px; font-size: 9px; }
   .guest-list { max-height: 62vh; }
 }
+
+
+/* Fix definitivo do arrasto da lista no painel privado.
+   A lista ocupa uma área de altura definida e aceita gesto vertical no touch. */
+#page-admin.is-active {
+  display: flex !important;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+#page-admin .guest-list {
+  display: flex !important;
+  flex: 0 0 min(62vh, 620px);
+  width: 100%;
+  height: min(62vh, 620px);
+  min-height: 120px;
+  max-height: min(62vh, 620px);
+  overflow-x: hidden !important;
+  overflow-y: scroll !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: auto !important;
+  pointer-events: auto;
+}
+#page-admin .guest-row,
+#page-admin .guest-actions,
+#page-admin .guest-action {
+  touch-action: pan-y;
+}
+@media (max-width: 600px) {
+  #page-admin .guest-list {
+    flex-basis: 58vh;
+    height: 58vh;
+    max-height: 58vh;
+    min-height: 180px;
+  }
+}
